@@ -1,0 +1,52 @@
+# VOICE - Render uchun kutubxonalar
+# O'rnatish: pip install -r requirements.txt
+# Render Build: pip install -r requirements.txt
+
+# ===== ASOSIY WEB FRAMEWORK =====
+Flask==3.0.3
+Flask-Cors==4.0.1
+Flask-SQLAlchemy==3.1.1
+Flask-Login==0.6.3
+Flask-JWT-Extended==4.6.0
+Flask-Migrate==4.0.7
+Flask-Limiter==3.5.0
+Flask-Mail==0.9.1
+Flask-SocketIO==5.3.6
+
+# ===== SERVER - Render uchun shart =====
+gunicorn==21.2.0
+uvicorn==0.30.1
+Werkzeug==3.0.3
+
+# ===== BAZA =====
+SQLAlchemy==2.0.32
+psycopg2-binary==2.9.9
+alembic==1.13.2
+redis==5.0.7
+
+# ===== XAVFSIZLIK - Parol, Token =====
+bcrypt==4.1.2
+passlib==1.7.4
+PyJWT==2.8.0
+cryptography==42.0.8
+python-dotenv==1.0.1
+
+# ===== TO'LOV - Faqat last4 saqlanadi, to'liq karta saqlanmaydi =====
+stripe==10.1.0
+paypalrestsdk==1.2.4
+
+# ===== RASM / VIDEO / FAYL =====
+Pillow==10.4.0
+cloudinary==1.13.0
+boto3==1.34.130
+
+# ===== AI CHAT =====
+openai==1.35.0
+requests==2.32.3
+httpx==0.27.0
+
+# ===== BOSHQA YORDAMCHILAR =====
+python-dateutil==2.9.0
+pytz==2024.1
+email-validator==2.0.0
+marshmallow==3.21.3
