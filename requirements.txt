@@ -1,28 +1,14 @@
-# VOICE - TUZATILGAN requirements.txt - Render da 100% ishlaydi
-# Eski xato: paypalrestsdk==1.2.4 - bunday versiya yo'q, shuning uchun build to'xtagan
-
-# ===== ASOSIY - FAQAT KERAKLILAR =====
 Flask==3.0.3
 Flask-Cors==4.0.1
 Werkzeug==3.0.3
 gunicorn==21.2.0
-
-# ===== BAZA - Render Postgres uchun =====
 Flask-SQLAlchemy==3.1.1
 SQLAlchemy==2.0.32
 psycopg2-binary==2.9.9
-
-# ===== XAVFSIZLIK =====
 bcrypt==4.1.2
 PyJWT==2.8.0
 python-dotenv==1.0.1
-
-# ===== TO'LOV =====
-# paypalrestsdk olib tashlandi - eski, ishlamaydigan paket
-# O'rniga: Stripe ishlatiladi, PayPal kerak bo'lsa keyin qo'shamiz
 stripe==10.1.0
-
-# ===== YORDAMCHI =====
 requests==2.32.3
 Pillow==10.4.0
 python-dateutil==2.9.0
