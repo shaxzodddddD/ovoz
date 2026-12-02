@@ -5,263 +5,328 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VOICE - Your Voice, The World</title>
 <style>
+:root{
+  --violet:#7c3aed; --yellow:#f59e0b; --bg:#08080f; --card:#14141f; --line:#262633;
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#0f0f12;color:#fff}
-header{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:#000;position:sticky;top:0;z-index:10}
-.logo b{font-size:22px}.logo span{color:#a78bfa;font-size:13px}
-.card{max-width:520px;margin:30px auto;background:#1a1a20;padding:22px;border-radius:14px}
+body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--bg);color:#fff;overflow-x:hidden}
+a{color:#a78bfa;text-decoration:none}
+
+/* TOP */
+header{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:rgba(8,8,15,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px}
+.brand b{font-size:24px;letter-spacing:1px}
+.brand small{display:block;font-size:11px;color:#a78bfa;letter-spacing:.5px}
+.top-right{display:flex;gap:8px;align-items:center}
+
+/* LOGO ICON - speech bubble + lightning, purple-yellow gradient, OVOZ yozuvi yo'q */
+.logo-icon{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#7c3aed,#a855f7,#f59e0b);display:grid;place-items:center;box-shadow:0 8px 24px rgba(124,58,237,.5);flex-shrink:0}
+.logo-icon svg{width:28px;height:28px}
+
+/* BUTTONS / INPUTS */
+input,textarea,select{width:100%;padding:12px 14px;margin:6px 0;border-radius:12px;border:1px solid var(--line);background:#0f0f18;color:#fff;outline:none;font-size:14px}
+input:focus,textarea:focus,select:focus{border-color:var(--violet);box-shadow:0 0 0 3px rgba(124,58,237,.25)}
+button{padding:11px 18px;border-radius:999px;border:0;cursor:pointer;background:#22222f;color:#fff;font-weight:600;transition:.2s}
+button:hover{transform:translateY(-1px)}
+button.primary{background:linear-gradient(90deg,#7c3aed,#f59e0b);color:#fff;box-shadow:0 6px 20px rgba(124,58,237,.4)}
+button.ghost{background:transparent;border:1px solid var(--line)}
+.chip{font-size:12px;padding:4px 10px;border-radius:999px;background:#1f1f2e;border:1px solid var(--line)}
+
+/* HERO */
+.hero{max-width:1100px;margin:24px auto;padding:24px;text-align:center;background:linear-gradient(135deg,rgba(124,58,237,.25),rgba(245,158,11,.15));border:1px solid var(--line);border-radius:24px}
+.hero h1{font-size:42px;margin:10px 0;line-height:1.1}
+.hero h1 span{background:linear-gradient(90deg,#a78bfa,#f59e0b);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:#aaa;max-width:600px;margin:0 auto 16px}
+.hero-stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.stat{background:rgba(0,0,0,.35);padding:10px 16px;border-radius:14px;border:1px solid var(--line)}
+.stat b{font-size:18px;display:block}
+
+/* LAYOUT */
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px 40px}
+.card{max-width:520px;margin:20px auto;background:var(--card);padding:22px;border-radius:20px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.4)}
 .center{text-align:center}
-input,textarea,select{width:100%;padding:11px;margin:6px 0;border-radius:10px;border:1px solid #333;background:#111;color:#fff;outline:none}
-input:focus,textarea:focus{border-color:#7c3aed}
-button{padding:10px 16px;border-radius:999px;border:0;cursor:pointer;background:#222;color:#fff}
-button.primary{background:linear-gradient(90deg,#7c3aed,#f59e0b);color:#fff;font-weight:bold}
-main{display:grid;grid-template-columns:230px 1fr;gap:16px;padding:16px}
-.side{display:flex;flex-direction:column;gap:8px}
-.side button{text-align:left}
-.content{background:#16161c;padding:16px;border-radius:14px;min-height:70vh}
+main{display:grid;grid-template-columns:240px 1fr;gap:16px;margin-top:16px}
+.side{display:flex;flex-direction:column;gap:8px;position:sticky;top:80px;height:fit-content}
+.side button{text-align:left;display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:14px}
+.side button.active{background:linear-gradient(90deg,#7c3aed,#f59e0b)}
+.content{background:var(--card);padding:18px;border-radius:20px;border:1px solid var(--line);min-height:70vh}
 .hidden{display:none}
-.post,.item{background:#0f0f12;border:1px solid #2a2a33;padding:12px;border-radius:12px;margin:10px 0}
-.post img{max-width:100%;border-radius:10px}
-.badge{background:#7c3aed;padding:2px 8px;border-radius:999px;font-size:12px}
-.ad-badge{background:#f59e0b;color:#000;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:bold}
-#game-box{height:120px;display:grid;place-items:center;background:#dc2626;border-radius:12px;font-weight:bold;cursor:pointer;font-size:20px}
-#chat{height:260px;overflow:auto;background:#0f0f12;padding:10px;border-radius:10px;margin-bottom:8px}
-@media(max-width:700px){main{grid-template-columns:1fr}.side{flex-direction:row;overflow:auto}.logo span{display:none}}
+.post,.item{background:#0b0b14;border:1px solid var(--line);padding:14px;border-radius:16px;margin:10px 0}
+.post img{max-width:100%;border-radius:12px;margin-top:8px}
+.badge{background:var(--violet);padding:3px 10px;border-radius:999px;font-size:12px}
+.ad-badge{background:var(--yellow);color:#000;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:bold}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#game-box{height:130px;display:grid;place-items:center;background:linear-gradient(135deg,#dc2626,#ef4444);border-radius:16px;font-weight:800;cursor:pointer;font-size:22px;letter-spacing:1px}
+#chat{height:280px;overflow:auto;background:#0b0b14;padding:12px;border-radius:14px;margin-bottom:10px;border:1px solid var(--line)}
+.lang{padding:10px;border-radius:999px;background:#1a1a28;border:1px solid var(--line);color:#fff}
+.avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#f59e0b);display:grid;place-items:center;font-weight:bold}
+@media(max-width:760px){main{grid-template-columns:1fr}.side{flex-direction:row;overflow:auto;position:static}.side button{white-space:nowrap}.hero h1{font-size:30px}.grid2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 
 <header>
-  <div class="logo">🔊 <b>VOICE</b> <span>Your Voice, The World</span></div>
-  <div>
-    <select id="lang" onchange="changeLang(this.value)">
-      <option value="en">English</option>
-      <option value="uz">O'zbek</option>
-      <option value="ru">Русский</option>
-      <option value="zh">中文</option>
-      <option value="hi">हिन्दी</option>
-      <option value="it">Italiano</option>
-      <option value="es">Español</option>
-      <option value="fr">Français</option>
-      <option value="de">Deutsch</option>
-      <option value="ko">한국어</option>
+  <div class="brand">
+    <!-- LOGO ICON -->
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 2C6 2 2 6 2 11c0 2.2 1 4.2 2.6 5.6L4 21l4.2-1.5C9.4 20 10.6 20.2 12 20.2 18 20.2 22 16.2 22 11 22 6 18 2 12 2Z" fill="white" opacity=".95"/><path d="M13.5 6 9 12.5h3L10.5 18 15 11h-3l1.5-5Z" fill="#7c3aed"/></svg>
+    </div>
+    <div><b>VOICE</b><small>Your Voice, The World</small></div>
+  </div>
+  <div class="top-right">
+    <select id="lang" class="lang" onchange="changeLang(this.value)">
+      <option value="en">🌍 English</option>
+      <option value="uz">🇺🇿 O'zbek</option>
+      <option value="ru">🇷🇺 Русский</option>
+      <option value="zh">🇨🇳 中文</option>
+      <option value="hi">🇮🇳 हिन्दी</option>
+      <option value="it">🇮🇹 Italiano</option>
+      <option value="es">🇪🇸 Español</option>
+      <option value="fr">🇫🇷 Français</option>
+      <option value="de">🇩🇪 Deutsch</option>
+      <option value="ko">🇰🇷 한국어</option>
     </select>
-    <button onclick="logout()">Logout</button>
+    <button class="ghost" onclick="logout()">Logout</button>
   </div>
 </header>
 
-<!-- AUTH -->
-<div id="auth" class="card center">
-  <div style="font-size:48px">🔊</div>
-  <h2>VOICE ga kirish</h2>
-  <p style="color:#aaa">Your Voice, The World</p>
-  <input id="a-name" placeholder="Ism (ro'yxatdan o'tishda)" autocomplete="name">
-  <input id="a-user" placeholder="Username: ceo11223344" autocomplete="username">
-  <input id="a-pass" type="password" placeholder="Parol: 11223344" autocomplete="current-password">
-  <select id="a-role">
-    <option value="user">User</option>
-    <option value="admin">Admin</option>
-    <option value="ceo">CEO</option>
-  </select>
-  <div style="display:flex;gap:8px">
-    <button style="flex:1" onclick="register()">Ro'yxatdan o'tish</button>
-    <button class="primary" style="flex:1" onclick="login()">Kirish</button>
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="logo-icon" style="width:72px;height:72px;border-radius:22px;margin:0 auto">
+      <svg viewBox="0 0 24 24" fill="none" style="width:44px;height:44px"><path d="M12 2C6 2 2 6 2 11c0 2.2 1 4.2 2.6 5.6L4 21l4.2-1.5C9.4 20 10.6 20.2 12 20.2 18 20.2 22 16.2 22 11 22 6 18 2 12 2Z" fill="white"/><path d="M13.5 6 9 12.5h3L10.5 18 15 11h-3l1.5-5Z" fill="#7c3aed"/></svg>
+    </div>
+    <h1>Your Voice,<br><span>The World</span></h1>
+    <p>Xalqaro ijtimoiy tarmoq. Video, O'yin, AI Chat, Bozor, Reklama va Creator daromad — hammasi bir joyda.</p>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button class="primary" onclick="document.getElementById('a-user').focus()">🚀 Boshlash</button>
+      <button class="ghost" onclick="show('ads')">📣 Reklama berish — 4x ROI</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><b>10 🌍</b> Til</div>
+      <div class="stat"><b>19 ⚡</b> Bo'lim</div>
+      <div class="stat"><b>4x 💰</b> Reklama qaytishi</div>
+      <div class="stat"><b>$2 🎬</b> 1000 ko'rish = $2</div>
+    </div>
   </div>
-  <p id="auth-msg" style="color:#f59e0b"></p>
-  <small style="color:#666">CEO: ceo11223344 / 11223344</small>
+
+  <!-- AUTH -->
+  <div id="auth" class="card center">
+    <div style="font-size:16px;color:#a78bfa">🔊 VOICE ga kirish</div>
+    <h2 style="margin:8px 0">Xush kelibsiz!</h2>
+    <p style="color:#aaa;font-size:14px">Hisobingiz bo'lmasa — ro'yxatdan o'ting, 10 soniya.</p>
+    <input id="a-name" placeholder="Ism (ro'yxatdan o'tishda)" autocomplete="name">
+    <input id="a-user" placeholder="Username: ceo11223344" autocomplete="username">
+    <input id="a-pass" type="password" placeholder="Parol: 11223344" autocomplete="current-password">
+    <select id="a-role"><option value="user">👤 User</option><option value="admin">🛠 Admin</option><option value="ceo">👑 CEO</option></select>
+    <div style="display:flex;gap:8px">
+      <button style="flex:1" onclick="register()">Ro'yxatdan o'tish</button>
+      <button class="primary" style="flex:1" onclick="login()">Kirish →</button>
+    </div>
+    <p id="auth-msg" style="color:#f59e0b"></p>
+    <div class="grid2" style="text-align:left;font-size:13px;color:#aaa">
+      <div style="background:#0b0b14;padding:10px;border-radius:12px">💎 <b style="color:#fff">Premium</b><br>$4.99 / oy</div>
+      <div style="background:#0b0b14;padding:10px;border-radius:12px">🚀 <b style="color:#fff">Business</b><br>$19.99 / oy</div>
+      <div style="background:#0b0b14;padding:10px;border-radius:12px">📣 <b style="color:#fff">Ads Pro</b><br>$49.99 / oy</div>
+      <div style="background:#0b0b14;padding:10px;border-radius:12px">👑 <b style="color:#fff">CEO</b><br>ceo11223344</div>
+    </div>
+  </div>
+
+  <!-- APP -->
+  <main id="app" class="hidden">
+    <aside class="side">
+      <button class="active" onclick="show('feed',this)">🏠 Feed</button>
+      <button onclick="show('video',this)">🎬 Video</button>
+      <button onclick="show('game',this)">🎮 O'yin</button>
+      <button onclick="show('ai',this)">🤖 AI Chat</button>
+      <button onclick="show('challenge',this)">🎯 Challenge</button>
+      <button onclick="show('creator',this)">💰 Creator</button>
+      <button onclick="show('ads',this)">📣 Reklama</button>
+      <button onclick="show('market',this)">🛒 Bozor</button>
+      <button onclick="show('stories',this)">📖 Hikoyalar</button>
+      <button onclick="show('poll',this)">📊 So'rovnoma</button>
+      <button onclick="show('live',this)">📺 Jonli Efir</button>
+      <button onclick="show('groups',this)">👥 Guruhlar</button>
+      <button onclick="show('music',this)">🎵 Musiqa</button>
+      <button onclick="show('events',this)">📅 Tadbirlar</button>
+      <button onclick="show('jobs',this)">💼 Ish</button>
+      <button onclick="show('rooms',this)">🎙 Xonalar</button>
+      <button onclick="show('profile',this)">👤 Profil</button>
+      <button onclick="show('ceo',this)">👑 CEO Panel</button>
+      <button onclick="show('admin',this)">🛠 Admin Panel</button>
+    </aside>
+
+    <section class="content">
+
+      <div id="view-feed" class="view">
+        <h3>🏠 Feed</h3>
+        <div style="display:flex;gap:10px"><div class="avatar" id="my-avatar">V</div><textarea id="post-text" placeholder="Nima yangilik? Fikringni yoz..." rows="2"></textarea></div>
+        <input id="post-img" placeholder="🖼 Rasm URL (ixtiyoriy)">
+        <input id="post-tags" placeholder="#voice #news">
+        <button class="primary" onclick="addPost()">✍️ Post yozish</button>
+        <div id="posts"></div>
+      </div>
+
+      <div id="view-video" class="view hidden">
+        <h3>🎬 Video</h3>
+        <input id="v-title" placeholder="Video sarlavhasi">
+        <input id="v-url" placeholder="YouTube / mp4 link">
+        <button class="primary" onclick="addVideo()">➕ Video qo'shish</button>
+        <div id="videos"></div>
+      </div>
+
+      <div id="view-game" class="view hidden">
+        <h3>🎮 Reaksiya O'yini</h3>
+        <p style="color:#aaa">Yashil bo'lganda tez bos!</p>
+        <div id="game-box" onclick="gameClick()">BOSHLASH ⚡</div>
+        <p id="game-result"></p>
+        <h4>🏆 Reyting Top-10</h4>
+        <div id="leaderboard"></div>
+        <h3>🧠 Xotira O'yini</h3>
+        <button onclick="startMemory()">Boshlash</button>
+        <div id="memory" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"></div>
+      </div>
+
+      <div id="view-ai" class="view hidden">
+        <h3>🤖 Voice AI</h3>
+        <div id="chat"></div>
+        <input id="chat-in" placeholder="Savol: Voice nima? Obuna qancha?">
+        <button class="primary" onclick="askAI()">Yuborish →</button>
+        <p style="color:#888;font-size:12px">Misol: salom, obuna, reklama, voice nima?</p>
+      </div>
+
+      <div id="view-challenge" class="view hidden">
+        <h3>🎯 Kunlik Challenge</h3>
+        <p id="challenge-text"></p>
+        <button class="primary" onclick="doChallenge()">✅ Topshiriqni bajarish (+10 ball)</button>
+        <p>Ball: <b id="points">0</b> | Streak: <b id="streak">0</b> kun</p>
+      </div>
+
+      <div id="view-creator" class="view hidden">
+        <h3>💰 Creator Daromad</h3>
+        <div class="grid2">
+          <div class="item">📊 1000 ko'rish = <b>$2</b></div>
+          <div class="item">💵 Balans: <b>$<span id="balance">0</span></b></div>
+        </div>
+        <button onclick="withdraw()">Pul yechish so'rovi</button>
+        <div id="withdraw-list"></div>
+      </div>
+
+      <div id="view-ads" class="view hidden">
+        <h3>📣 Reklama Kabineti <span class="ad-badge">4x ROI</span></h3>
+        <input id="ad-title" placeholder="Reklama sarlavhasi">
+        <input id="ad-text" placeholder="Reklama matni">
+        <select id="ad-region"><option>🌍 Global</option><option>North America</option><option>Europe</option><option>Asia</option><option>Latin America</option><option>Africa</option><option>Middle East</option></select>
+        <label>Byudjet: $<span id="ad-budget-val">100</span></label>
+        <input id="ad-budget" type="range" min="10" max="1000" value="100" oninput="calcROI()">
+        <p id="roi" style="background:#0b0b14;padding:10px;border-radius:12px"></p>
+        <button class="primary" onclick="addAd()">🚀 Reklama yaratish</button>
+        <div id="ads-list"></div>
+      </div>
+
+      <div id="view-market" class="view hidden">
+        <h3>🛒 Bozor</h3>
+        <input id="m-name" placeholder="Mahsulot nomi">
+        <input id="m-price" type="number" placeholder="Narx $">
+        <button class="primary" onclick="addProduct()">➕ E'lon qo'shish</button>
+        <div>Savat: <b id="cart">0</b></div>
+        <div id="products"></div>
+      </div>
+
+      <div id="view-stories" class="view hidden">
+        <h3>📖 Hikoyalar</h3>
+        <input id="story-text" placeholder="Hikoya matni">
+        <button class="primary" onclick="addStory()">➕ Hikoya qo'shish</button>
+        <div id="stories"></div>
+      </div>
+
+      <div id="view-poll" class="view hidden">
+        <h3>📊 So'rovnoma</h3>
+        <input id="poll-q" placeholder="Savol: Voice yoqdimi?">
+        <input id="poll-a" placeholder="Variant 1: Ha">
+        <input id="poll-b" placeholder="Variant 2: Yo'q">
+        <button class="primary" onclick="addPoll()">➕ So'rovnoma yaratish</button>
+        <div id="polls"></div>
+      </div>
+
+      <div id="view-live" class="view hidden">
+        <h3>📺 Jonli Efir</h3>
+        <button class="primary" onclick="startLive()">🔴 Jonli boshlash</button>
+        <p>Tomoshabin: <b id="live-viewers">0</b></p>
+        <div id="live-chat"></div>
+        <input id="live-in" placeholder="Jonli chatga yozing...">
+        <button onclick="sendLive()">Yuborish</button>
+      </div>
+
+      <div id="view-groups" class="view hidden">
+        <h3>👥 Guruhlar</h3>
+        <input id="g-name" placeholder="Guruh nomi">
+        <button class="primary" onclick="addGroup()">➕ Guruh yaratish</button>
+        <div id="groups"></div>
+      </div>
+
+      <div id="view-music" class="view hidden">
+        <h3>🎵 Musiqa</h3>
+        <div id="music-list"></div>
+      </div>
+
+      <div id="view-events" class="view hidden">
+        <h3>📅 Tadbirlar</h3>
+        <input id="e-name" placeholder="Tadbir nomi">
+        <input id="e-date" type="date">
+        <button class="primary" onclick="addEvent()">➕ Tadbir yaratish</button>
+        <div id="events"></div>
+      </div>
+
+      <div id="view-jobs" class="view hidden">
+        <h3>💼 Ish</h3>
+        <input id="j-title" placeholder="Lavozim: Designer">
+        <input id="j-salary" placeholder="Maosh: $1000">
+        <button class="primary" onclick="addJob()">➕ Vakansiya qo'shish</button>
+        <div id="jobs"></div>
+      </div>
+
+      <div id="view-rooms" class="view hidden">
+        <h3>🎙 Ovozli Xonalar</h3>
+        <input id="r-name" placeholder="Xona nomi">
+        <button class="primary" onclick="addRoom()">➕ Xona yaratish</button>
+        <div id="rooms"></div>
+      </div>
+
+      <div id="view-profile" class="view hidden">
+        <h3>👤 Profil</h3>
+        <div id="my-profile"></div>
+        <textarea id="bio-input" placeholder="Bio yozing..."></textarea>
+        <button class="primary" onclick="saveBio()">Bio ni saqlash</button>
+        <h4>Mening postlarim</h4>
+        <div id="my-posts"></div>
+      </div>
+
+      <div id="view-ceo" class="view hidden">
+        <h3>👑 CEO Panel <span class="badge">MAXFIY</span></h3>
+        <p style="color:#aaa">Faqat CEO ko'radi.</p>
+        <h4>Userlar</h4><div id="ceo-users"></div>
+        <h4>Obuna so'rovlari</h4><div id="ceo-subs"></div>
+        <h4>Faoliyat jurnali</h4><div id="ceo-log"></div>
+      </div>
+
+      <div id="view-admin" class="view hidden">
+        <h3>🛠 Admin Panel</h3>
+        <input id="s-name" placeholder="Mijoz ismi">
+        <input id="s-phone" placeholder="Telefon +...">
+        <select id="s-plan"><option>Premium $4.99</option><option>Business $19.99</option><option>Ads Pro $49.99</option></select>
+        <select id="s-pay"><option>💳 【entity-Visa¦canonical_name=Visa】</option><option>💳 【entity-Mastercard¦canonical_name=Mastercard】</option><option>【entity-PayPal¦canonical_name=PayPal】</option><option>Apple Pay</option><option>【entity-Google Pay¦canonical_name=Google Pay】</option></select>
+        <input id="s-card" placeholder="Karta (faqat oxirgi 4 raqam saqlanadi)" maxlength="19">
+        <button class="primary" onclick="addSub()">📩 So'rov yuborish (CEO ga)</button>
+        <div id="subs"></div>
+      </div>
+
+    </section>
+  </main>
+
+  <p style="text-align:center;color:#555;font-size:12px;margin-top:20px">VOICE © 2026 — Your Voice, The World 🌍 • Karta to'liq saqlanmaydi, faqat **** 1234 • CEO panel maxfiy</p>
 </div>
-
-<!-- APP -->
-<main id="app" class="hidden">
-  <aside class="side">
-    <button onclick="show('feed')">🏠 Feed</button>
-    <button onclick="show('video')">🎬 Video</button>
-    <button onclick="show('game')">🎮 O'yin</button>
-    <button onclick="show('ai')">🤖 AI Chat</button>
-    <button onclick="show('challenge')">🎯 Challenge</button>
-    <button onclick="show('creator')">💰 Creator</button>
-    <button onclick="show('ads')">📣 Reklama</button>
-    <button onclick="show('market')">🛒 Bozor</button>
-    <button onclick="show('stories')">📖 Hikoyalar</button>
-    <button onclick="show('poll')">📊 So'rovnoma</button>
-    <button onclick="show('live')">📺 Jonli Efir</button>
-    <button onclick="show('groups')">👥 Guruhlar</button>
-    <button onclick="show('music')">🎵 Musiqa</button>
-    <button onclick="show('events')">📅 Tadbirlar</button>
-    <button onclick="show('jobs')">💼 Ish</button>
-    <button onclick="show('rooms')">🎙 Xonalar</button>
-    <button onclick="show('profile')">👤 Profil</button>
-    <button onclick="show('ceo')">👑 CEO Panel</button>
-    <button onclick="show('admin')">🛠 Admin Panel</button>
-  </aside>
-
-  <section class="content">
-
-    <div id="view-feed" class="view">
-      <h3>🏠 Feed</h3>
-      <textarea id="post-text" placeholder="Nima yangilik?"></textarea>
-      <input id="post-img" placeholder="Rasm URL (ixtiyoriy)">
-      <input id="post-tags" placeholder="Hashtag: #voice">
-      <button class="primary" onclick="addPost()">Post yozish</button>
-      <div id="posts"></div>
-    </div>
-
-    <div id="view-video" class="view hidden">
-      <h3>🎬 Video</h3>
-      <input id="v-title" placeholder="Video sarlavhasi">
-      <input id="v-url" placeholder="YouTube / mp4 link">
-      <button class="primary" onclick="addVideo()">Video qo'shish</button>
-      <div id="videos"></div>
-    </div>
-
-    <div id="view-game" class="view hidden">
-      <h3>🎮 Reaksiya O'yini</h3>
-      <p>Yashil bo'lganda tez bos!</p>
-      <div id="game-box" onclick="gameClick()">BOSHLASH</div>
-      <p id="game-result"></p>
-      <h4>🏆 Reyting</h4>
-      <div id="leaderboard"></div>
-      <h3>🧠 Xotira O'yini</h3>
-      <button onclick="startMemory()">Boshlash</button>
-      <div id="memory" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"></div>
-    </div>
-
-    <div id="view-ai" class="view hidden">
-      <h3>🤖 Voice AI</h3>
-      <div id="chat"></div>
-      <input id="chat-in" placeholder="Savol yozing: Voice nima? Obuna qancha?">
-      <button class="primary" onclick="askAI()">Yuborish</button>
-    </div>
-
-    <div id="view-challenge" class="view hidden">
-      <h3>🎯 Kunlik Challenge</h3>
-      <p id="challenge-text"></p>
-      <button class="primary" onclick="doChallenge()">Topshiriqni bajarish (+10 ball)</button>
-      <p>Ball: <b id="points">0</b> | Streak: <b id="streak">0</b> kun</p>
-    </div>
-
-    <div id="view-creator" class="view hidden">
-      <h3>💰 Creator Daromad</h3>
-      <p>1000 ko'rish = $2</p>
-      <p>Balans: $<b id="balance">0</b></p>
-      <button onclick="withdraw()">Pul yechish so'rovi</button>
-      <div id="withdraw-list"></div>
-    </div>
-
-    <div id="view-ads" class="view hidden">
-      <h3>📣 Reklama Kabineti</h3>
-      <input id="ad-title" placeholder="Reklama sarlavhasi">
-      <input id="ad-text" placeholder="Reklama matni">
-      <select id="ad-region">
-        <option>Global</option><option>North America</option><option>Europe</option>
-        <option>Asia</option><option>Latin America</option><option>Africa</option><option>Middle East</option>
-      </select>
-      <label>Byudjet: $<span id="ad-budget-val">100</span></label>
-      <input id="ad-budget" type="range" min="10" max="1000" value="100" oninput="calcROI()">
-      <p id="roi"></p>
-      <button class="primary" onclick="addAd()">Reklama yaratish</button>
-      <div id="ads-list"></div>
-    </div>
-
-    <div id="view-market" class="view hidden">
-      <h3>🛒 Bozor</h3>
-      <input id="m-name" placeholder="Mahsulot nomi">
-      <input id="m-price" type="number" placeholder="Narx $">
-      <button class="primary" onclick="addProduct()">E'lon qo'shish</button>
-      <div>Savat: <b id="cart">0</b></div>
-      <div id="products"></div>
-    </div>
-
-    <div id="view-stories" class="view hidden">
-      <h3>📖 Hikoyalar</h3>
-      <input id="story-text" placeholder="Hikoya matni">
-      <button class="primary" onclick="addStory()">Hikoya qo'shish</button>
-      <div id="stories"></div>
-    </div>
-
-    <div id="view-poll" class="view hidden">
-      <h3>📊 So'rovnoma</h3>
-      <input id="poll-q" placeholder="Savol: Voice yoqdimi?">
-      <input id="poll-a" placeholder="Variant 1: Ha">
-      <input id="poll-b" placeholder="Variant 2: Yo'q">
-      <button class="primary" onclick="addPoll()">So'rovnoma yaratish</button>
-      <div id="polls"></div>
-    </div>
-
-    <div id="view-live" class="view hidden">
-      <h3>📺 Jonli Efir</h3>
-      <button class="primary" onclick="startLive()">Jonli boshlash</button>
-      <p>Tomoshabin: <b id="live-viewers">0</b></p>
-      <div id="live-chat"></div>
-      <input id="live-in" placeholder="Jonli chatga yozing...">
-      <button onclick="sendLive()">Yuborish</button>
-    </div>
-
-    <div id="view-groups" class="view hidden">
-      <h3>👥 Guruhlar</h3>
-      <input id="g-name" placeholder="Guruh nomi">
-      <button class="primary" onclick="addGroup()">Guruh yaratish</button>
-      <div id="groups"></div>
-    </div>
-
-    <div id="view-music" class="view hidden">
-      <h3>🎵 Musiqa</h3>
-      <div id="music-list"></div>
-    </div>
-
-    <div id="view-events" class="view hidden">
-      <h3>📅 Tadbirlar</h3>
-      <input id="e-name" placeholder="Tadbir nomi">
-      <input id="e-date" type="date">
-      <button class="primary" onclick="addEvent()">Tadbir yaratish</button>
-      <div id="events"></div>
-    </div>
-
-    <div id="view-jobs" class="view hidden">
-      <h3>💼 Ish</h3>
-      <input id="j-title" placeholder="Lavozim: Designer">
-      <input id="j-salary" placeholder="Maosh: $1000">
-      <button class="primary" onclick="addJob()">Vakansiya qo'shish</button>
-      <div id="jobs"></div>
-    </div>
-
-    <div id="view-rooms" class="view hidden">
-      <h3>🎙 Ovozli Xonalar</h3>
-      <input id="r-name" placeholder="Xona nomi">
-      <button class="primary" onclick="addRoom()">Xona yaratish</button>
-      <div id="rooms"></div>
-    </div>
-
-    <div id="view-profile" class="view hidden">
-      <h3>👤 Profil</h3>
-      <div id="my-profile"></div>
-      <textarea id="bio-input" placeholder="Bio yozing..."></textarea>
-      <button class="primary" onclick="saveBio()">Bio ni saqlash</button>
-      <h4>Mening postlarim</h4>
-      <div id="my-posts"></div>
-    </div>
-
-    <div id="view-ceo" class="view hidden">
-      <h3>👑 CEO Panel <span class="badge">MAXFIY</span></h3>
-      <p>Faqat CEO ko'radi.</p>
-      <h4>Userlar</h4><div id="ceo-users"></div>
-      <h4>Obuna so'rovlari</h4><div id="ceo-subs"></div>
-      <h4>Faoliyat jurnali</h4><div id="ceo-log"></div>
-    </div>
-
-    <div id="view-admin" class="view hidden">
-      <h3>🛠 Admin Panel</h3>
-      <input id="s-name" placeholder="Mijoz ismi">
-      <input id="s-phone" placeholder="Telefon +...">
-      <select id="s-plan"><option>Premium $4.99</option><option>Business $19.99</option><option>Ads Pro $49.99</option></select>
-      <select id="s-pay"><option>【entity-Visa¦canonical_name=Visa】</option><option>【entity-Mastercard¦canonical_name=Mastercard】</option><option>【entity-PayPal¦canonical_name=PayPal】</option><option>Apple Pay</option><option>【entity-Google Pay¦canonical_name=Google Pay】</option></select>
-      <input id="s-card" placeholder="Karta (faqat oxirgi 4 raqam saqlanadi)" maxlength="19">
-      <button class="primary" onclick="addSub()">So'rov yuborish (CEO ga)</button>
-      <div id="subs"></div>
-    </div>
-
-  </section>
-</main>
 
 <script>
 const DB_KEY='voice_db_v1';
@@ -273,7 +338,7 @@ let db=JSON.parse(localStorage.getItem(DB_KEY)||'null')||{
 let me=JSON.parse(localStorage.getItem('voice_me')||'null');
 const v=id=>document.getElementById(id).value.trim();
 const save=()=>{localStorage.setItem(DB_KEY,JSON.stringify(db));localStorage.setItem('voice_me',JSON.stringify(me));render();};
-function show(id){document.querySelectorAll('.view').forEach(e=>e.classList.add('hidden'));var el=document.getElementById('view-'+id);if(el)el.classList.remove('hidden');}
+function show(id,btn){document.querySelectorAll('.view').forEach(e=>e.classList.add('hidden'));var el=document.getElementById('view-'+id);if(el)el.classList.remove('hidden');if(btn){document.querySelectorAll('.side button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}}
 function msg(t){document.getElementById('auth-msg').textContent=t;}
 function changeLang(l){localStorage.setItem('voice_lang',l);}
 
@@ -290,7 +355,6 @@ function login(){
   me=u;save();msg('Kirdingiz!');
 }
 function logout(){me=null;localStorage.removeItem('voice_me');location.reload();}
-
 function addPost(){
   if(!me) return alert('Avval kiring');
   db.posts.unshift({user:me.username,text:v('post-text'),img:v('post-img'),tags:v('post-tags'),likes:0});
@@ -302,7 +366,7 @@ function addAd(){db.ads.push({title:v('ad-title'),text:v('ad-text'),region:v('ad
 function calcROI(){
   var b=+v('ad-budget');
   document.getElementById('ad-budget-val').textContent=b;
-  document.getElementById('roi').textContent='Taxminiy: '+(b*40)+' korish, '+(b*2)+' klik, qaytish $'+(b*4)+' (4x ROI)';
+  document.getElementById('roi').textContent='✨ Taxminiy: '+(b*40)+' korish, '+(b*2)+' klik, qaytish $'+(b*4)+' (4x ROI)';
 }
 function addSub(){
   var card=v('s-card').replace(/\D/g,'').slice(-4);
@@ -330,14 +394,14 @@ var gameStart=0,waiting=false;
 function gameClick(){
   var box=document.getElementById('game-box');
   if(!waiting){
-    box.textContent='Kuting... qizil';box.style.background='#dc2626';waiting=true;
-    setTimeout(()=>{box.textContent='BOS!';box.style.background='#16a34a';gameStart=Date.now();},1500+Math.random()*2000);
+    box.textContent='Kuting... 🔴';box.style.background='#dc2626';waiting=true;
+    setTimeout(()=>{box.textContent='BOS! 🟢';box.style.background='#16a34a';gameStart=Date.now();},1500+Math.random()*2000);
   }else{
     var ms=Date.now()-gameStart;
     document.getElementById('game-result').textContent='Reaksiya: '+ms+' ms';
     if(me) db.leaderboard.push({user:me.username,ms});
     db.leaderboard.sort((a,b)=>a.ms-b.ms);
-    waiting=false;box.textContent='BOSHLASH';box.style.background='#dc2626';save();
+    waiting=false;box.textContent='BOSHLASH ⚡';box.style.background='linear-gradient(135deg,#dc2626,#ef4444)';save();
   }
 }
 var memFirst=null;
@@ -364,8 +428,9 @@ function render(){
   document.getElementById('auth').classList.toggle('hidden',!!me);
   document.getElementById('app').classList.toggle('hidden',!me);
   if(!me) return;
-  document.getElementById('posts').innerHTML=db.posts.map((p,i)=>'<div class="post"><b>@'+p.user+'</b><p>'+p.text+'</p>'+(p.img?'<img src="'+p.img+'">':'')+'<p style="color:#7c3aed">'+(p.tags||'')+'</p><button onclick="db.posts['+i+'].likes++;save()">❤️ '+p.likes+'</button><button onclick="db.posts.splice('+i+',1);save()">🗑 O\'chirish</button></div>').join('')||"Hali post yo'q. Birinchi bo'lib yozing!";
-  document.getElementById('videos').innerHTML=db.videos.map((x,i)=>'<div class="item"><b>'+x.title+'</b><br><a href="'+x.url+'" target="_blank" style="color:#a78bfa">'+x.url+'</a><br><button onclick="db.videos['+i+'].likes++;save()">❤️ '+x.likes+'</button><button onclick="db.videos['+i+'].views++;save()">👁 '+x.views+' Korish</button></div>').join('')||'Video yoq';
+  document.getElementById('my-avatar').textContent=(me.username||'V')[0].toUpperCase();
+  document.getElementById('posts').innerHTML=db.posts.map((p,i)=>'<div class="post"><div style="display:flex;gap:10px;align-items:center"><div class="avatar">'+p.user[0].toUpperCase()+'</div><b>@'+p.user+'</b></div><p>'+p.text+'</p>'+(p.img?'<img src="'+p.img+'">':'')+'<p style="color:#a78bfa">'+(p.tags||'')+'</p><button onclick="db.posts['+i+'].likes++;save()">❤️ '+p.likes+'</button><button onclick="db.posts.splice('+i+',1);save()">🗑 O\'chirish</button></div>').join('')||"Hali post yo'q. Birinchi bo'lib yozing!";
+  document.getElementById('videos').innerHTML=db.videos.map((x,i)=>'<div class="item"><b>'+x.title+'</b><br><a href="'+x.url+'" target="_blank">'+x.url+'</a><br><button onclick="db.videos['+i+'].likes++;save()">❤️ '+x.likes+'</button><button onclick="db.videos['+i+'].views++;save()">👁 '+x.views+' Korish</button></div>').join('')||'Video yoq';
   document.getElementById('products').innerHTML=db.products.map(p=>'<div class="item">'+p.name+' - $'+p.price+' <button onclick="db.cart++;save()">Savatga</button></div>').join('');
   document.getElementById('cart').textContent=db.cart;
   document.getElementById('points').textContent=me.points||0;
@@ -381,7 +446,7 @@ function render(){
   document.getElementById('events').innerHTML=db.events.map((e,i)=>'<div class="item">'+e.name+' - '+e.date+' - '+e.count+' kishi <button onclick="db.events['+i+'].count++;save()">Qatnashaman</button></div>').join('');
   document.getElementById('jobs').innerHTML=db.jobs.map(j=>'<div class="item">'+j.title+' - '+j.salary+' <button>Ariza yuborish</button></div>').join('');
   document.getElementById('rooms').innerHTML=db.rooms.map(r=>'<div class="item">🎙 '+r.name+' - '+r.listeners+' tinglovchi <button>Kirish</button></div>').join('');
-  document.getElementById('my-profile').innerHTML='<b>@'+me.username+'</b> - '+me.role+'<br>Bio: '+(me.bio||'')+'<br>Ball: '+(me.points||0);
+  document.getElementById('my-profile').innerHTML='<div style="display:flex;gap:12px;align-items:center"><div class="avatar" style="width:56px;height:56px;font-size:22px">'+me.username[0].toUpperCase()+'</div><div><b>@'+me.username+'</b> - '+me.role+'<br>Bio: '+(me.bio||'')+'<br>Ball: '+(me.points||0)+'</div></div>';
   document.getElementById('my-posts').innerHTML=db.posts.filter(p=>p.user===me.username).map(p=>'<div class="item">'+p.text+'</div>').join('')||'Hali postingiz yoq';
   document.getElementById('subs').innerHTML=db.subs.map(s=>s.name+' | '+s.plan+' | '+(s.card||'')+' | '+s.status).join('<br>');
   document.getElementById('ceo-users').innerHTML=db.users.map(u=>'@'+u.username+' - '+u.role+' - '+(u.points||0)+' ball').join('<br>');
