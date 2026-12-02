@@ -1,62 +1,1279 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VOICE - Your Voice, The World</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="theme-color" content="#08080f">
+<meta name="description" content="VOICE — xalqaro ijtimoiy tarmoq: Video, O'yin, AI Chat, Bozor, Reklama va Creator daromad.">
+<meta name="author" content="VOICE Team">
+<title>VOICE — Your Voice, The World</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2C6 2 2 6 2 11c0 2.2 1 4.2 2.6 5.6L4 21l4.2-1.5C9.4 20 10.6 20.2 12 20.2 18 20.2 22 16.2 22 11 22 6 18 2 12 2Z' fill='%237c3aed'/%3E%3C/svg%3E">
 <style>
-:root{--violet:#7c3aed;--yellow:#f59e0b;--bg:#08080f;--card:#14141f;--line:#262633}
-*{box-sizing:border-box}
-body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--bg);color:#fff;overflow-x:hidden}
-header{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:rgba(8,8,15,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:10px}
-.brand b{font-size:24px;letter-spacing:1px}
-.brand small{display:block;font-size:11px;color:#a78bfa}
-.logo-icon{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#7c3aed,#a855f7,#f59e0b);display:grid;place-items:center;box-shadow:0 8px 24px rgba(124,58,237,.5)}
-.logo-icon svg{width:28px;height:28px}
-input,textarea,select{width:100%;padding:12px 14px;margin:6px 0;border-radius:12px;border:1px solid var(--line);background:#0f0f18;color:#fff;outline:none;font-size:14px}
-input:focus,textarea:focus{border-color:var(--violet);box-shadow:0 0 0 3px rgba(124,58,237,.25)}
-button{padding:11px 18px;border-radius:999px;border:0;cursor:pointer;background:#22222f;color:#fff;font-weight:600}
-button.primary{background:linear-gradient(90deg,#7c3aed,#f59e0b);color:#fff;box-shadow:0 6px 20px rgba(124,58,237,.4)}
-button.ghost{background:transparent;border:1px solid var(--line)}
-.hero{max-width:1100px;margin:24px auto;padding:24px;text-align:center;background:linear-gradient(135deg,rgba(124,58,237,.25),rgba(245,158,11,.15));border:1px solid var(--line);border-radius:24px}
-.hero h1{font-size:42px;margin:10px 0;line-height:1.1}
-.hero h1 span{background:linear-gradient(90deg,#a78bfa,#f59e0b);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.hero p{color:#aaa;max-width:600px;margin:0 auto 16px}
-.hero-stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px}
-.stat{background:rgba(0,0,0,.35);padding:10px 16px;border-radius:14px;border:1px solid var(--line)}
-.stat b{font-size:18px;display:block}
-.wrap{max-width:1100px;margin:0 auto;padding:0 16px 40px}
-.card{max-width:520px;margin:20px auto;background:var(--card);padding:22px;border-radius:20px;border:1px solid var(--line)}
-.center{text-align:center}
-main{display:grid;grid-template-columns:240px 1fr;gap:16px;margin-top:16px}
-.side{display:flex;flex-direction:column;gap:8px;position:sticky;top:80px;height:fit-content}
-.side button{text-align:left;padding:12px 14px;border-radius:14px}
-.side button.active{background:linear-gradient(90deg,#7c3aed,#f59e0b)}
-.content{background:var(--card);padding:18px;border-radius:20px;border:1px solid var(--line);min-height:70vh}
-.hidden{display:none}
-.post,.item{background:#0b0b14;border:1px solid var(--line);padding:14px;border-radius:16px;margin:10px 0}
-.post img{max-width:100%;border-radius:12px}
-.badge{background:var(--violet);padding:3px 10px;border-radius:999px;font-size:12px}
-.ad-badge{background:var(--yellow);color:#000;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:bold}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-#game-box{height:130px;display:grid;place-items:center;background:linear-gradient(135deg,#dc2626,#ef4444);border-radius:16px;font-weight:800;cursor:pointer;font-size:22px}
-#chat{height:280px;overflow:auto;background:#0b0b14;padding:12px;border-radius:14px;margin-bottom:10px;border:1px solid var(--line)}
-.lang{padding:10px;border-radius:999px;background:#1a1a28;border:1px solid var(--line);color:#fff}
-.avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#f59e0b);display:grid;place-items:center;font-weight:bold}
-@media(max-width:760px){main{grid-template-columns:1fr}.side{flex-direction:row;overflow:auto;position:static}.side button{white-space:nowrap}.hero h1{font-size:30px}.grid2{grid-template-columns:1fr}}
+/* ============================================================
+   VOICE — DESIGN SYSTEM
+   ============================================================ */
+:root{
+  --violet:#7c3aed;
+  --violet-2:#a855f7;
+  --violet-3:#a78bfa;
+  --violet-4:#c4b5fd;
+  --yellow:#f59e0b;
+  --yellow-2:#fbbf24;
+  --green:#16a34a;
+  --green-2:#22c55e;
+  --red:#dc2626;
+  --red-2:#ef4444;
+  --blue:#3b82f6;
+  --pink:#ec4899;
+  --cyan:#06b6d4;
+  --bg:#08080f;
+  --bg-2:#0b0b14;
+  --bg-3:#0f0f18;
+  --card:#14141f;
+  --card-2:#101019;
+  --line:#262633;
+  --line-2:#1c1c28;
+  --txt:#ffffff;
+  --txt-2:#aaaaaa;
+  --txt-3:#666677;
+  --radius:20px;
+  --radius-sm:14px;
+  --radius-xs:10px;
+  --shadow:0 8px 24px rgba(0,0,0,.35);
+  --shadow-lg:0 20px 50px rgba(0,0,0,.55);
+  --grad:linear-gradient(90deg,#7c3aed,#f59e0b);
+  --grad-135:linear-gradient(135deg,#7c3aed,#a855f7,#f59e0b);
+  --grad-violet:linear-gradient(135deg,#7c3aed,#a855f7);
+  --grad-gold:linear-gradient(135deg,#f59e0b,#fbbf24);
+  --grad-green:linear-gradient(135deg,#16a34a,#22c55e);
+  --grad-red:linear-gradient(135deg,#dc2626,#ef4444);
+  --ease:cubic-bezier(.4,0,.2,1);
+}
+
+[data-theme="light"]{
+  --bg:#f4f4fb;
+  --bg-2:#ffffff;
+  --bg-3:#eef0f8;
+  --card:#ffffff;
+  --card-2:#f6f6fc;
+  --line:#dcdce8;
+  --line-2:#e8e8f2;
+  --txt:#0a0a12;
+  --txt-2:#555566;
+  --txt-3:#8b8b9c;
+  --shadow:0 8px 24px rgba(20,20,50,.08);
+  --shadow-lg:0 20px 50px rgba(20,20,50,.14);
+}
+
+/* ============================================================
+   RESET
+   ============================================================ */
+*,
+*::before,
+*::after{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html{
+  scroll-behavior:smooth;
+  -webkit-text-size-adjust:100%;
+}
+
+body{
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--txt);
+  line-height:1.5;
+  overflow-x:hidden;
+  min-height:100vh;
+  transition:background .3s var(--ease), color .3s var(--ease);
+}
+
+img{
+  max-width:100%;
+  display:block;
+}
+
+a{
+  color:var(--violet-3);
+  text-decoration:none;
+}
+
+a:hover{
+  text-decoration:underline;
+}
+
+button{
+  font-family:inherit;
+  font-size:14px;
+  cursor:pointer;
+  border:0;
+  outline:none;
+  background:#22222f;
+  color:var(--txt);
+  font-weight:600;
+  padding:11px 18px;
+  border-radius:999px;
+  transition:transform .15s var(--ease), filter .15s var(--ease), background .2s var(--ease);
+}
+
+button:hover{
+  filter:brightness(1.15);
+}
+
+button:active{
+  transform:scale(.96);
+}
+
+button:disabled{
+  opacity:.45;
+  cursor:not-allowed;
+  transform:none;
+}
+
+button.primary{
+  background:var(--grad);
+  color:#fff;
+  box-shadow:0 6px 20px rgba(124,58,237,.4);
+}
+
+button.ghost{
+  background:transparent;
+  border:1px solid var(--line);
+}
+
+button.gold{
+  background:var(--grad-gold);
+  color:#1a1000;
+}
+
+button.green{
+  background:var(--grad-green);
+  color:#fff;
+}
+
+button.red{
+  background:var(--grad-red);
+  color:#fff;
+}
+
+button.sm{
+  padding:6px 12px;
+  font-size:12px;
+}
+
+button.block{
+  width:100%;
+}
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+::-webkit-scrollbar{
+  width:9px;
+  height:9px;
+}
+
+::-webkit-scrollbar-track{
+  background:transparent;
+}
+
+::-webkit-scrollbar-thumb{
+  background:var(--line);
+  border-radius:999px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+  background:var(--violet);
+}
+
+/* ============================================================
+   INPUTS
+   ============================================================ */
+input,
+textarea,
+select{
+  width:100%;
+  padding:12px 14px;
+  margin:6px 0;
+  border-radius:12px;
+  border:1px solid var(--line);
+  background:var(--bg-3);
+  color:var(--txt);
+  outline:none;
+  font-size:14px;
+  font-family:inherit;
+  transition:border-color .2s var(--ease), box-shadow .2s var(--ease);
+}
+
+input::placeholder,
+textarea::placeholder{
+  color:var(--txt-3);
+}
+
+input:focus,
+textarea:focus,
+select:focus{
+  border-color:var(--violet);
+  box-shadow:0 0 0 3px rgba(124,58,237,.25);
+}
+
+textarea{
+  resize:vertical;
+  min-height:52px;
+  line-height:1.5;
+}
+
+select{
+  cursor:pointer;
+  appearance:none;
+  background-image:linear-gradient(45deg,transparent 50%,var(--txt-2) 50%),linear-gradient(135deg,var(--txt-2) 50%,transparent 50%);
+  background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;
+  background-size:5px 5px,5px 5px;
+  background-repeat:no-repeat;
+}
+
+label{
+  font-size:13px;
+  color:var(--txt-2);
+  display:block;
+  margin-top:10px;
+}
+
+/* ============================================================
+   LAYOUT
+   ============================================================ */
+.wrap{
+  max-width:1180px;
+  margin:0 auto;
+  padding:0 16px 48px;
+}
+
+.card{
+  max-width:520px;
+  margin:20px auto;
+  background:var(--card);
+  padding:22px;
+  border-radius:var(--radius);
+  border:1px solid var(--line);
+  box-shadow:var(--shadow);
+}
+
+.center{
+  text-align:center;
+}
+
+.hidden{
+  display:none !important;
+}
+
+.row{
+  display:flex;
+  gap:8px;
+  align-items:center;
+}
+
+.row.between{
+  justify-content:space-between;
+}
+
+.row.wrap{
+  flex-wrap:wrap;
+}
+
+.col{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+.grid2{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.grid3{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+
+.grid-auto{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+  gap:12px;
+}
+
+.muted{
+  color:var(--txt-2);
+}
+
+.tiny{
+  font-size:12px;
+}
+
+.mt{
+  margin-top:12px;
+}
+
+.mb{
+  margin-bottom:12px;
+}
+
+.divider{
+  height:1px;
+  background:var(--line);
+  margin:14px 0;
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+header{
+  position:sticky;
+  top:0;
+  z-index:50;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  padding:10px 20px;
+  background:rgba(8,8,15,.85);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+  flex-wrap:wrap;
+}
+
+[data-theme="light"] header{
+  background:rgba(255,255,255,.85);
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  user-select:none;
+}
+
+.brand b{
+  font-size:24px;
+  letter-spacing:1.5px;
+  display:block;
+  line-height:1;
+}
+
+.brand small{
+  display:block;
+  font-size:11px;
+  color:var(--violet-3);
+  margin-top:2px;
+}
+
+.logo-icon{
+  width:44px;
+  height:44px;
+  border-radius:14px;
+  background:var(--grad-135);
+  display:grid;
+  place-items:center;
+  box-shadow:0 8px 24px rgba(124,58,237,.5);
+  flex-shrink:0;
+}
+
+.logo-icon svg{
+  width:28px;
+  height:28px;
+}
+
+.header-actions{
+  display:flex;
+  gap:8px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+
+.lang{
+  padding:9px 12px;
+  border-radius:999px;
+  background:var(--bg-3);
+  border:1px solid var(--line);
+  color:var(--txt);
+  font-size:13px;
+  width:auto;
+  min-width:130px;
+}
+
+.icon-btn{
+  width:40px;
+  height:40px;
+  padding:0;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:var(--bg-3);
+  border:1px solid var(--line);
+  font-size:16px;
+  position:relative;
+}
+
+.icon-btn .dot{
+  position:absolute;
+  top:6px;
+  right:6px;
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:var(--red-2);
+  border:2px solid var(--bg);
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{
+  max-width:1180px;
+  margin:24px auto;
+  padding:34px 24px;
+  text-align:center;
+  background:linear-gradient(135deg,rgba(124,58,237,.25),rgba(245,158,11,.15));
+  border:1px solid var(--line);
+  border-radius:28px;
+  position:relative;
+  overflow:hidden;
+}
+
+.hero::before{
+  content:'';
+  position:absolute;
+  width:420px;
+  height:420px;
+  background:radial-gradient(circle,rgba(168,85,247,.35),transparent 70%);
+  top:-200px;
+  left:-120px;
+  pointer-events:none;
+}
+
+.hero::after{
+  content:'';
+  position:absolute;
+  width:380px;
+  height:380px;
+  background:radial-gradient(circle,rgba(245,158,11,.28),transparent 70%);
+  bottom:-220px;
+  right:-120px;
+  pointer-events:none;
+}
+
+.hero h1{
+  font-size:clamp(28px,5vw,46px);
+  margin:14px 0;
+  line-height:1.08;
+  letter-spacing:-.5px;
+  position:relative;
+}
+
+.hero h1 span{
+  background:linear-gradient(90deg,#a78bfa,#f59e0b);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.hero p{
+  color:var(--txt-2);
+  max-width:620px;
+  margin:0 auto 18px;
+  font-size:15px;
+  position:relative;
+}
+
+.hero-stats{
+  display:flex;
+  gap:12px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin-top:22px;
+  position:relative;
+}
+
+.stat{
+  background:rgba(0,0,0,.35);
+  padding:12px 18px;
+  border-radius:16px;
+  border:1px solid var(--line);
+  min-width:110px;
+}
+
+[data-theme="light"] .stat{
+  background:rgba(255,255,255,.7);
+}
+
+.stat b{
+  font-size:19px;
+  display:block;
+}
+
+.stat small{
+  font-size:11px;
+  color:var(--txt-2);
+}
+
+/* ============================================================
+   AUTH
+   ============================================================ */
+#auth .pricing{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  text-align:left;
+  font-size:13px;
+  margin-top:16px;
+}
+
+#auth .price-card{
+  background:var(--bg-2);
+  padding:12px;
+  border-radius:14px;
+  border:1px solid var(--line);
+}
+
+#auth .price-card b{
+  color:var(--txt);
+}
+
+/* ============================================================
+   MAIN LAYOUT
+   ============================================================ */
+main{
+  display:grid;
+  grid-template-columns:250px 1fr;
+  gap:16px;
+  margin-top:16px;
+  align-items:start;
+}
+
+.side{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  position:sticky;
+  top:78px;
+  height:fit-content;
+  max-height:calc(100vh - 96px);
+  overflow-y:auto;
+  padding-right:4px;
+}
+
+.side button{
+  text-align:left;
+  padding:11px 14px;
+  border-radius:14px;
+  background:transparent;
+  border:1px solid transparent;
+  font-weight:600;
+  font-size:13.5px;
+  color:var(--txt-2);
+  white-space:nowrap;
+  transition:all .18s var(--ease);
+}
+
+.side button:hover{
+  background:var(--card);
+  color:var(--txt);
+  border-color:var(--line);
+}
+
+.side button.active{
+  background:var(--grad);
+  color:#fff;
+  box-shadow:0 6px 18px rgba(124,58,237,.35);
+}
+
+.side .side-title{
+  font-size:10px;
+  letter-spacing:1.4px;
+  text-transform:uppercase;
+  color:var(--txt-3);
+  padding:14px 14px 4px;
+  font-weight:700;
+}
+
+.content{
+  background:var(--card);
+  padding:20px;
+  border-radius:var(--radius);
+  border:1px solid var(--line);
+  min-height:74vh;
+  box-shadow:var(--shadow);
+  animation:fadeUp .3s var(--ease);
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(8px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+.view h3{
+  font-size:20px;
+  margin-bottom:12px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+.view h4{
+  font-size:15px;
+  margin:18px 0 8px;
+  color:var(--violet-3);
+  letter-spacing:.3px;
+}
+
+.view p{
+  color:var(--txt-2);
+  font-size:14px;
+}
+
+/* ============================================================
+   POSTS / ITEMS
+   ============================================================ */
+.post,
+.item{
+  background:var(--bg-2);
+  border:1px solid var(--line);
+  padding:14px;
+  border-radius:16px;
+  margin:10px 0;
+  transition:border-color .2s var(--ease), transform .2s var(--ease);
+}
+
+.post:hover,
+.item:hover{
+  border-color:rgba(124,58,237,.5);
+}
+
+.post img{
+  max-width:100%;
+  border-radius:12px;
+  margin-top:10px;
+}
+
+.post-head{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  margin-bottom:8px;
+}
+
+.post-body{
+  font-size:14.5px;
+  line-height:1.6;
+  white-space:pre-wrap;
+  word-break:break-word;
+}
+
+.post-tags{
+  color:var(--violet-3);
+  font-size:13px;
+  margin-top:6px;
+}
+
+.post-actions{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:10px;
+}
+
+.post-actions button{
+  background:var(--bg-3);
+  border:1px solid var(--line);
+  padding:6px 12px;
+  font-size:12.5px;
+}
+
+.post-actions button.liked{
+  background:rgba(236,72,153,.18);
+  border-color:var(--pink);
+  color:var(--pink);
+}
+
+.avatar{
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  background:var(--grad-135);
+  display:grid;
+  place-items:center;
+  font-weight:800;
+  font-size:16px;
+  color:#fff;
+  flex-shrink:0;
+}
+
+.avatar.lg{
+  width:56px;
+  height:56px;
+  font-size:22px;
+}
+
+.avatar.sm{
+  width:30px;
+  height:30px;
+  font-size:12px;
+}
+
+.badge{
+  background:var(--violet);
+  padding:3px 10px;
+  border-radius:999px;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.4px;
+  color:#fff;
+  display:inline-block;
+}
+
+.ad-badge{
+  background:var(--yellow);
+  color:#1a1000;
+  padding:3px 10px;
+  border-radius:999px;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.4px;
+  display:inline-block;
+}
+
+.badge.green{
+  background:var(--green);
+}
+
+.badge.red{
+  background:var(--red);
+}
+
+.badge.gray{
+  background:#2a2a3a;
+  color:var(--txt-2);
+}
+
+.chip{
+  display:inline-block;
+  padding:5px 12px;
+  border-radius:999px;
+  background:var(--bg-3);
+  border:1px solid var(--line);
+  font-size:12px;
+  color:var(--txt-2);
+  cursor:pointer;
+  transition:all .18s var(--ease);
+}
+
+.chip:hover,
+.chip.active{
+  background:var(--grad);
+  color:#fff;
+  border-color:transparent;
+}
+
+/* ============================================================
+   TABS
+   ============================================================ */
+.tabs{
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  padding-bottom:6px;
+  margin-bottom:12px;
+}
+
+.tabs::-webkit-scrollbar{
+  height:0;
+}
+
+/* ============================================================
+   GAME
+   ============================================================ */
+#game-box{
+  height:150px;
+  display:grid;
+  place-items:center;
+  background:var(--grad-red);
+  border-radius:18px;
+  font-weight:800;
+  cursor:pointer;
+  font-size:22px;
+  user-select:none;
+  transition:background .12s var(--ease), transform .1s var(--ease);
+  color:#fff;
+  letter-spacing:1px;
+}
+
+#game-box:active{
+  transform:scale(.99);
+}
+
+.memory-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+  max-width:320px;
+  margin-top:12px;
+}
+
+.memory-card{
+  aspect-ratio:1;
+  border-radius:14px;
+  background:var(--bg-3);
+  border:1px solid var(--line);
+  font-size:26px;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  transition:all .2s var(--ease);
+  padding:0;
+  color:#fff;
+}
+
+.memory-card.flipped{
+  background:var(--grad-violet);
+  border-color:var(--violet-3);
+}
+
+.memory-card.matched{
+  background:var(--grad-green);
+  border-color:var(--green-2);
+  cursor:default;
+}
+
+/* ============================================================
+   AI CHAT
+   ============================================================ */
+#chat{
+  height:300px;
+  overflow-y:auto;
+  background:var(--bg-2);
+  padding:14px;
+  border-radius:14px;
+  margin-bottom:10px;
+  border:1px solid var(--line);
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+.bubble{
+  max-width:82%;
+  padding:10px 14px;
+  border-radius:16px;
+  font-size:14px;
+  line-height:1.5;
+  word-break:break-word;
+  animation:fadeUp .22s var(--ease);
+}
+
+.bubble.ai{
+  background:var(--bg-3);
+  border:1px solid var(--line);
+  align-self:flex-start;
+  border-bottom-left-radius:4px;
+}
+
+.bubble.me{
+  background:var(--grad-violet);
+  color:#fff;
+  align-self:flex-end;
+  border-bottom-right-radius:4px;
+}
+
+.bubble b{
+  display:block;
+  font-size:11px;
+  opacity:.75;
+  margin-bottom:3px;
+  letter-spacing:.4px;
+}
+
+/* ============================================================
+   MARKET
+   ============================================================ */
+.product-card{
+  background:var(--bg-2);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:14px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  transition:transform .2s var(--ease), border-color .2s var(--ease);
+}
+
+.product-card:hover{
+  transform:translateY(-3px);
+  border-color:var(--violet);
+}
+
+.product-card .price{
+  font-size:18px;
+  font-weight:800;
+  color:var(--yellow-2);
+}
+
+.product-thumb{
+  height:110px;
+  border-radius:12px;
+  background:var(--grad-135);
+  display:grid;
+  place-items:center;
+  font-size:34px;
+}
+
+/* ============================================================
+   POLL
+   ============================================================ */
+.poll-bar{
+  height:10px;
+  background:var(--bg-3);
+  border-radius:999px;
+  overflow:hidden;
+  margin-top:6px;
+}
+
+.poll-bar span{
+  display:block;
+  height:100%;
+  background:var(--grad);
+  border-radius:999px;
+  transition:width .5s var(--ease);
+}
+
+/* ============================================================
+   LIVE
+   ============================================================ */
+.live-dot{
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:var(--red-2);
+  display:inline-block;
+  animation:pulse 1.2s infinite;
+}
+
+@keyframes pulse{
+  0%,100%{opacity:1;transform:scale(1);}
+  50%{opacity:.4;transform:scale(1.35);}
+}
+
+#live-chat{
+  max-height:240px;
+  overflow-y:auto;
+  background:var(--bg-2);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:12px;
+  margin:10px 0;
+  font-size:13.5px;
+}
+
+#live-chat p{
+  margin:4px 0;
+  color:var(--txt);
+}
+
+/* ============================================================
+   MUSIC
+   ============================================================ */
+.track{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:10px 14px;
+  border-radius:14px;
+  background:var(--bg-2);
+  border:1px solid var(--line);
+  margin:8px 0;
+}
+
+.track .cover{
+  width:44px;
+  height:44px;
+  border-radius:10px;
+  background:var(--grad-135);
+  display:grid;
+  place-items:center;
+  font-size:20px;
+  flex-shrink:0;
+}
+
+.track .meta{
+  flex:1;
+  min-width:0;
+}
+
+.track .meta b{
+  display:block;
+  font-size:14px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.track .meta small{
+  color:var(--txt-2);
+  font-size:12px;
+}
+
+/* ============================================================
+   TABLES
+   ============================================================ */
+.table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:13px;
+}
+
+.table th,
+.table td{
+  text-align:left;
+  padding:9px 10px;
+  border-bottom:1px solid var(--line);
+}
+
+.table th{
+  color:var(--txt-3);
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:.8px;
+}
+
+.table tr:hover td{
+  background:var(--bg-2);
+}
+
+/* ============================================================
+   MODAL
+   ============================================================ */
+.modal-backdrop{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.72);
+  backdrop-filter:blur(6px);
+  z-index:200;
+  display:grid;
+  place-items:center;
+  padding:16px;
+  animation:fadeIn .2s var(--ease);
+}
+
+@keyframes fadeIn{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+
+.modal{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:22px;
+  width:100%;
+  max-width:440px;
+  box-shadow:var(--shadow-lg);
+  animation:fadeUp .25s var(--ease);
+}
+
+.modal h3{
+  margin-bottom:6px;
+  font-size:18px;
+}
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+#toasts{
+  position:fixed;
+  right:16px;
+  bottom:16px;
+  z-index:300;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  max-width:calc(100vw - 32px);
+}
+
+.toast{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-left:4px solid var(--violet);
+  padding:12px 16px;
+  border-radius:12px;
+  font-size:13.5px;
+  box-shadow:var(--shadow-lg);
+  animation:slideIn .25s var(--ease);
+  min-width:200px;
+}
+
+.toast.ok{
+  border-left-color:var(--green-2);
+}
+
+.toast.err{
+  border-left-color:var(--red-2);
+}
+
+.toast.warn{
+  border-left-color:var(--yellow);
+}
+
+@keyframes slideIn{
+  from{opacity:0;transform:translateX(30px);}
+  to{opacity:1;transform:translateX(0);}
+}
+
+/* ============================================================
+   NOTIFICATIONS PANEL
+   ============================================================ */
+#notif-panel{
+  position:fixed;
+  top:66px;
+  right:16px;
+  width:320px;
+  max-width:calc(100vw - 32px);
+  max-height:70vh;
+  overflow-y:auto;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:14px;
+  z-index:120;
+  box-shadow:var(--shadow-lg);
+  animation:fadeUp .22s var(--ease);
+}
+
+#notif-panel h4{
+  margin:0 0 8px;
+  font-size:14px;
+}
+
+/* ============================================================
+   EMPTY STATE
+   ============================================================ */
+.empty{
+  text-align:center;
+  padding:28px 12px;
+  color:var(--txt-3);
+  font-size:13.5px;
+  border:1px dashed var(--line);
+  border-radius:16px;
+  margin:10px 0;
+}
+
+.empty .icon{
+  font-size:32px;
+  display:block;
+  margin-bottom:8px;
+  opacity:.6;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer{
+  text-align:center;
+  color:var(--txt-3);
+  font-size:12px;
+  margin-top:26px;
+  padding:18px;
+  line-height:1.8;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width:900px){
+  main{
+    grid-template-columns:1fr;
+  }
+  .side{
+    flex-direction:row;
+    overflow-x:auto;
+    position:static;
+    max-height:none;
+    padding-bottom:8px;
+  }
+  .side .side-title{
+    display:none;
+  }
+  .grid3{
+    grid-template-columns:1fr 1fr;
+  }
+}
+
+@media (max-width:760px){
+  header{
+    padding:8px 12px;
+  }
+  .brand b{
+    font-size:20px;
+  }
+  .hero{
+    padding:24px 16px;
+    border-radius:20px;
+    margin:14px auto;
+  }
+  .grid2{
+    grid-template-columns:1fr;
+  }
+  .content{
+    padding:14px;
+  }
+  .lang{
+    min-width:110px;
+    font-size:12px;
+  }
+  #auth .pricing{
+    grid-template-columns:1fr;
+  }
+}
+
+@media (max-width:420px){
+  .grid3{
+    grid-template-columns:1fr;
+  }
+  .side button{
+    font-size:12.5px;
+    padding:9px 12px;
+  }
+  #memory{
+    grid-template-columns:repeat(4,1fr);
+  }
+}
 </style>
 </head>
 <body>
 
+<!-- ============================================================
+     HEADER
+     ============================================================ -->
 <header>
   <div class="brand">
     <div class="logo-icon">
-      <svg viewBox="0 0 24 24" fill="none"><path d="M12 2C6 2 2 6 2 11c0 2.2 1 4.2 2.6 5.6L4 21l4.2-1.5C9.4 20 10.6 20.2 12 20.2 18 20.2 22 16.2 22 11 22 6 18 2 12 2Z" fill="white"/><path d="M13.5 6 9 12.5h3L10.5 18 15 11h-3l1.5-5Z" fill="#7c3aed"/></svg>
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M12 2C6 2 2 6 2 11c0 2.2 1 4.2 2.6 5.6L4 21l4.2-1.5C9.4 20 10.6 20.2 12 20.2 18 20.2 22 16.2 22 11 22 6 18 2 12 2Z" fill="white"/>
+        <path d="M13.5 6 9 12.5h3L10.5 18 15 11h-3l1.5-5Z" fill="#7c3aed"/>
+      </svg>
     </div>
-    <div><b>VOICE</b><small>Your Voice, The World</small></div>
+    <div>
+      <b>VOICE</b>
+      <small>Your Voice, The World</small>
+    </div>
   </div>
-  <div style="display:flex;gap:8px;align-items:center">
+
+  <div class="header-actions">
     <select id="lang" class="lang" onchange="changeLang(this.value)">
       <option value="en">🌍 English</option>
       <option value="uz">🇺🇿 O'zbek</option>
@@ -69,148 +1286,285 @@ main{display:grid;grid-template-columns:240px 1fr;gap:16px;margin-top:16px}
       <option value="de">🇩🇪 Deutsch</option>
       <option value="ko">🇰🇷 한국어</option>
     </select>
+
+    <button class="icon-btn" id="theme-btn" onclick="toggleTheme()" title="Theme">🌙</button>
+    <button class="icon-btn" onclick="toggleNotifications()" title="Notifications">
+      🔔<span class="dot hidden" id="notif-dot"></span>
+    </button>
     <button class="ghost" onclick="logout()">Logout</button>
   </div>
 </header>
 
+<div id="notif-panel" class="hidden">
+  <h4>🔔 Bildirishnomalar</h4>
+  <div id="notif-list"></div>
+</div>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
 <div class="wrap">
-  <div class="hero">
-    <div class="logo-icon" style="width:72px;height:72px;border-radius:22px;margin:0 auto">
-      <svg viewBox="0 0 24 24" fill="none" style="width:44px;height:44px"><path d="M12 2C6 2 2 6 2 11c0 2.2 1 4.2 2.6 5.6L4 21l4.2-1.5C9.4 20 10.6 20.2 12 20.2 18 20.2 22 16.2 22 11 22 6 18 2 12 2Z" fill="white"/><path d="M13.5 6 9 12.5h3L10.5 18 15 11h-3l1.5-5Z" fill="#7c3aed"/></svg>
+  <section class="hero">
+    <div class="logo-icon" style="width:74px;height:74px;border-radius:22px;margin:0 auto">
+      <svg viewBox="0 0 24 24" fill="none" style="width:46px;height:46px">
+        <path d="M12 2C6 2 2 6 2 11c0 2.2 1 4.2 2.6 5.6L4 21l4.2-1.5C9.4 20 10.6 20.2 12 20.2 18 20.2 22 16.2 22 11 22 6 18 2 12 2Z" fill="white"/>
+        <path d="M13.5 6 9 12.5h3L10.5 18 15 11h-3l1.5-5Z" fill="#7c3aed"/>
+      </svg>
     </div>
     <h1>Your Voice,<br><span>The World</span></h1>
     <p>Xalqaro ijtimoiy tarmoq. Video, O'yin, AI Chat, Bozor, Reklama va Creator daromad — hammasi bir joyda.</p>
-    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-      <button class="primary" onclick="document.getElementById('a-user').focus()">🚀 Boshlash</button>
+    <div class="row" style="justify-content:center;flex-wrap:wrap">
+      <button class="primary" onclick="focusAuth()">🚀 Boshlash</button>
       <button class="ghost" onclick="show('ads')">📣 Reklama berish — 4x ROI</button>
+      <button class="ghost" onclick="show('creator')">💰 Creator dasturi</button>
     </div>
     <div class="hero-stats">
-      <div class="stat"><b>10 🌍</b> Til</div>
-      <div class="stat"><b>19 ⚡</b> Bo'lim</div>
-      <div class="stat"><b>4x 💰</b> Reklama qaytishi</div>
-      <div class="stat"><b>$2 🎬</b> 1000 ko'rish = $2</div>
+      <div class="stat"><b>10 🌍</b><small>Til</small></div>
+      <div class="stat"><b>21 ⚡</b><small>Bo'lim</small></div>
+      <div class="stat"><b>4x 💰</b><small>Reklama qaytishi</small></div>
+      <div class="stat"><b>$2 🎬</b><small>1000 ko'rish</small></div>
     </div>
-  </div>
+  </section>
 
+  <!-- ============================================================
+       AUTH
+       ============================================================ -->
   <div id="auth" class="card center">
-    <div style="font-size:16px;color:#a78bfa">🔊 VOICE ga kirish</div>
+    <div style="font-size:16px;color:var(--violet-3)">🔊 VOICE ga kirish</div>
     <h2 style="margin:8px 0">Xush kelibsiz!</h2>
-    <p style="color:#aaa;font-size:14px">Hisobingiz bo'lmasa — ro'yxatdan o'ting, 10 soniya.</p>
+    <p class="muted tiny">Hisobingiz bo'lmasa — ro'yxatdan o'ting, 10 soniya.</p>
+
     <input id="a-name" placeholder="Ism (ro'yxatdan o'tishda)" autocomplete="name">
     <input id="a-user" placeholder="Username: ceo11223344" autocomplete="username">
     <input id="a-pass" type="password" placeholder="Parol: 11223344" autocomplete="current-password">
-    <select id="a-role"><option value="user">👤 User</option><option value="admin">🛠 Admin</option><option value="ceo">👑 CEO</option></select>
-    <div style="display:flex;gap:8px">
+    <select id="a-role">
+      <option value="user">👤 User</option>
+      <option value="creator">🎬 Creator</option>
+      <option value="admin">🛠 Admin</option>
+      <option value="ceo">👑 CEO</option>
+    </select>
+
+    <div class="row">
       <button style="flex:1" onclick="register()">Ro'yxatdan o'tish</button>
       <button class="primary" style="flex:1" onclick="login()">Kirish →</button>
     </div>
-    <p id="auth-msg" style="color:#f59e0b"></p>
-    <div class="grid2" style="text-align:left;font-size:13px;color:#aaa">
-      <div style="background:#0b0b14;padding:10px;border-radius:12px">💎 <b style="color:#fff">Premium</b><br>$4.99 / oy</div>
-      <div style="background:#0b0b14;padding:10px;border-radius:12px">🚀 <b style="color:#fff">Business</b><br>$19.99 / oy</div>
-      <div style="background:#0b0b14;padding:10px;border-radius:12px">📣 <b style="color:#fff">Ads Pro</b><br>$49.99 / oy</div>
-      <div style="background:#0b0b14;padding:10px;border-radius:12px">👑 <b style="color:#fff">CEO</b><br>ceo11223344</div>
+
+    <p id="auth-msg" style="color:var(--yellow);min-height:20px;font-size:13px"></p>
+
+    <div class="pricing">
+      <div class="price-card">💎 <b>Premium</b><br><span class="muted">$4.99 / oy</span></div>
+      <div class="price-card">🚀 <b>Business</b><br><span class="muted">$19.99 / oy</span></div>
+      <div class="price-card">📣 <b>Ads Pro</b><br><span class="muted">$49.99 / oy</span></div>
+      <div class="price-card">👑 <b>CEO</b><br><span class="muted">ceo11223344</span></div>
     </div>
   </div>
 
+  <!-- ============================================================
+       APP
+       ============================================================ -->
   <main id="app" class="hidden">
     <aside class="side">
+      <div class="side-title">Asosiy</div>
       <button class="active" onclick="show('feed',this)">🏠 Feed</button>
       <button onclick="show('video',this)">🎬 Video</button>
       <button onclick="show('game',this)">🎮 O'yin</button>
       <button onclick="show('ai',this)">🤖 AI Chat</button>
       <button onclick="show('challenge',this)">🎯 Challenge</button>
+
+      <div class="side-title">Daromad</div>
       <button onclick="show('creator',this)">💰 Creator</button>
       <button onclick="show('ads',this)">📣 Reklama</button>
       <button onclick="show('market',this)">🛒 Bozor</button>
+
+      <div class="side-title">Ijtimoiy</div>
       <button onclick="show('stories',this)">📖 Hikoyalar</button>
       <button onclick="show('poll',this)">📊 So'rovnoma</button>
       <button onclick="show('live',this)">📺 Jonli Efir</button>
       <button onclick="show('groups',this)">👥 Guruhlar</button>
+      <button onclick="show('messages',this)">💬 Xabarlar</button>
+
+      <div class="side-title">Kontent</div>
       <button onclick="show('music',this)">🎵 Musiqa</button>
       <button onclick="show('events',this)">📅 Tadbirlar</button>
       <button onclick="show('jobs',this)">💼 Ish</button>
       <button onclick="show('rooms',this)">🎙 Xonalar</button>
+
+      <div class="side-title">Shaxsiy</div>
       <button onclick="show('profile',this)">👤 Profil</button>
+      <button onclick="show('settings',this)">⚙️ Sozlamalar</button>
       <button onclick="show('ceo',this)">👑 CEO Panel</button>
       <button onclick="show('admin',this)">🛠 Admin Panel</button>
     </aside>
 
     <section class="content">
+
+      <!-- ================= FEED ================= -->
       <div id="view-feed" class="view">
         <h3>🏠 Feed</h3>
-        <div style="display:flex;gap:10px"><div class="avatar" id="my-avatar">V</div><textarea id="post-text" placeholder="Nima yangilik? Fikringni yoz..." rows="2"></textarea></div>
+
+        <div class="row" style="align-items:flex-start">
+          <div class="avatar" id="my-avatar">V</div>
+          <div style="flex:1">
+            <textarea id="post-text" placeholder="Nima yangilik? Fikringni yoz..." rows="2"></textarea>
+          </div>
+        </div>
+
         <input id="post-img" placeholder="🖼 Rasm URL (ixtiyoriy)">
         <input id="post-tags" placeholder="#voice #news">
-        <button class="primary" onclick="addPost()">✍️ Post yozish</button>
+
+        <div class="row wrap">
+          <button class="primary" onclick="addPost()">✍️ Post yozish</button>
+          <button class="ghost" onclick="insertEmoji()">😊 Emoji</button>
+          <button class="ghost" onclick="clearComposer()">🧹 Tozalash</button>
+        </div>
+
+        <div class="tabs mt">
+          <span class="chip active" onclick="setFeedFilter('all',this)">🌍 Hammasi</span>
+          <span class="chip" onclick="setFeedFilter('mine',this)">👤 Mening</span>
+          <span class="chip" onclick="setFeedFilter('popular',this)">🔥 Mashhur</span>
+          <span class="chip" onclick="setFeedFilter('media',this)">🖼 Rasmlilar</span>
+        </div>
+
         <div id="posts"></div>
       </div>
 
+      <!-- ================= VIDEO ================= -->
       <div id="view-video" class="view hidden">
         <h3>🎬 Video</h3>
+
         <input id="v-title" placeholder="Video sarlavhasi">
         <input id="v-url" placeholder="YouTube / mp4 link">
+        <input id="v-desc" placeholder="Tavsif (ixtiyoriy)">
+        <select id="v-cat">
+          <option>🎵 Musiqa</option>
+          <option>🎮 Gaming</option>
+          <option>📚 Ta'lim</option>
+          <option>😂 Ko'ngilxushlik</option>
+          <option>💼 Biznes</option>
+          <option>🌍 Yangiliklar</option>
+        </select>
+
         <button class="primary" onclick="addVideo()">➕ Video qo'shish</button>
+
+        <h4>📼 Videolar</h4>
         <div id="videos"></div>
       </div>
 
+      <!-- ================= GAME ================= -->
       <div id="view-game" class="view hidden">
         <h3>🎮 Reaksiya O'yini</h3>
-        <p style="color:#aaa">Yashil bo'lganda tez bos!</p>
+        <p class="muted tiny">Yashil bo'lganda tez bos!</p>
+
         <div id="game-box" onclick="gameClick()">BOSHLASH ⚡</div>
-        <p id="game-result"></p>
-        <h4>🏆 Reyting Top-10</h4>
+        <p id="game-result" class="mt"></p>
+
+        <h3 class="mt">🏆 Reyting Top-10</h3>
         <div id="leaderboard"></div>
-        <h3>🧠 Xotira O'yini</h3>
-        <button onclick="startMemory()">Boshlash</button>
-        <div id="memory" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"></div>
+
+        <h3 class="mt">🧠 Xotira O'yini</h3>
+        <p class="muted tiny">Juftliklarni toping.</p>
+        <button class="primary" onclick="startMemory()">Boshlash</button>
+        <p id="memory-result" class="mt"></p>
+        <div id="memory" class="memory-grid"></div>
       </div>
 
+      <!-- ================= AI ================= -->
       <div id="view-ai" class="view hidden">
         <h3>🤖 Voice AI</h3>
+
         <div id="chat"></div>
-        <input id="chat-in" placeholder="Savol: Voice nima? Obuna qancha?">
-        <button class="primary" onclick="askAI()">Yuborish →</button>
+
+        <div class="tabs">
+          <span class="chip" onclick="quickAsk('Voice nima?')">Voice nima?</span>
+          <span class="chip" onclick="quickAsk('Obuna qancha?')">Obuna narxi</span>
+          <span class="chip" onclick="quickAsk('Reklama qanday ishlaydi?')">Reklama</span>
+          <span class="chip" onclick="quickAsk('Creator daromad?')">Creator</span>
+        </div>
+
+        <input id="chat-in" placeholder="Savol: Voice nima? Obuna qancha?" onkeydown="if(event.key==='Enter')askAI()">
+        <div class="row">
+          <button class="primary" onclick="askAI()">Yuborish →</button>
+          <button class="ghost" onclick="clearChat()">🧹 Tozalash</button>
+        </div>
       </div>
 
+      <!-- ================= CHALLENGE ================= -->
       <div id="view-challenge" class="view hidden">
         <h3>🎯 Kunlik Challenge</h3>
         <p id="challenge-text"></p>
-        <button class="primary" onclick="doChallenge()">✅ Topshiriqni bajarish (+10 ball)</button>
-        <p>Ball: <b id="points">0</b> | Streak: <b id="streak">0</b> kun</p>
+
+        <div class="grid2 mt">
+          <div class="item">🎯 Ball: <b id="points">0</b></div>
+          <div class="item">🔥 Streak: <b id="streak">0</b> kun</div>
+        </div>
+
+        <button class="primary mt" onclick="doChallenge()">✅ Topshiriqni bajarish (+10 ball)</button>
+
+        <h4>📋 Bugungi vazifalar</h4>
+        <div id="challenge-list"></div>
       </div>
 
+      <!-- ================= CREATOR ================= -->
       <div id="view-creator" class="view hidden">
         <h3>💰 Creator Daromad</h3>
-        <div class="grid2">
+
+        <div class="grid3">
           <div class="item">📊 1000 ko'rish = <b>$2</b></div>
           <div class="item">💵 Balans: <b>$<span id="balance">0</span></b></div>
+          <div class="item">👁 Ko'rishlar: <b id="creator-views">0</b></div>
         </div>
-        <button onclick="withdraw()">Pul yechish so'rovi</button>
+
+        <input id="wd-amount" type="number" placeholder="Yechish summasi ($)">
+        <button class="primary" onclick="withdraw()">💸 Pul yechish so'rovi</button>
+
+        <h4>📜 To'lov tarixi</h4>
         <div id="withdraw-list"></div>
       </div>
 
+      <!-- ================= ADS ================= -->
       <div id="view-ads" class="view hidden">
         <h3>📣 Reklama Kabineti <span class="ad-badge">4x ROI</span></h3>
+
         <input id="ad-title" placeholder="Reklama sarlavhasi">
         <input id="ad-text" placeholder="Reklama matni">
-        <select id="ad-region"><option>🌍 Global</option><option>North America</option><option>Europe</option><option>Asia</option><option>Latin America</option><option>Africa</option><option>Middle East</option></select>
+        <select id="ad-region">
+          <option>🌍 Global</option>
+          <option>North America</option>
+          <option>Europe</option>
+          <option>Asia</option>
+          <option>Latin America</option>
+          <option>Africa</option>
+          <option>Middle East</option>
+        </select>
+
         <label>Byudjet: $<span id="ad-budget-val">100</span></label>
         <input id="ad-budget" type="range" min="10" max="1000" value="100" oninput="calcROI()">
-        <p id="roi" style="background:#0b0b14;padding:10px;border-radius:12px"></p>
+
+        <p id="roi" style="background:var(--bg-2);padding:12px;border-radius:12px;font-size:13.5px"></p>
+
         <button class="primary" onclick="addAd()">🚀 Reklama yaratish</button>
+
+        <h4>📢 Kampaniyalar</h4>
         <div id="ads-list"></div>
       </div>
 
+      <!-- ================= MARKET ================= -->
       <div id="view-market" class="view hidden">
         <h3>🛒 Bozor</h3>
-        <input id="m-name" placeholder="Mahsulot nomi">
-        <input id="m-price" type="number" placeholder="Narx $">
+
+        <div class="grid2">
+          <input id="m-name" placeholder="Mahsulot nomi">
+          <input id="m-price" type="number" placeholder="Narx $">
+        </div>
+        <input id="m-desc" placeholder="Qisqa tavsif (ixtiyoriy)">
         <button class="primary" onclick="addProduct()">➕ E'lon qo'shish</button>
-        <div>Savat: <b id="cart">0</b></div>
-        <div id="products"></div>
+
+        <p class="mt">🛒 Savat: <b id="cart">0</b> ta mahsulot | Jami: <b>$<span id="cart-total">0</span></b></p>
+
+        <div id="products" class="grid-auto mt"></div>
       </div>
 
+      <!-- ================= STORIES ================= -->
       <div id="view-stories" class="view hidden">
         <h3>📖 Hikoyalar</h3>
         <input id="story-text" placeholder="Hikoya matni">
@@ -218,6 +1572,7 @@ main{display:grid;grid-template-columns:240px 1fr;gap:16px;margin-top:16px}
         <div id="stories"></div>
       </div>
 
+      <!-- ================= POLL ================= -->
       <div id="view-poll" class="view hidden">
         <h3>📊 So'rovnoma</h3>
         <input id="poll-q" placeholder="Savol: Voice yoqdimi?">
@@ -227,157 +1582,2085 @@ main{display:grid;grid-template-columns:240px 1fr;gap:16px;margin-top:16px}
         <div id="polls"></div>
       </div>
 
+      <!-- ================= LIVE ================= -->
       <div id="view-live" class="view hidden">
         <h3>📺 Jonli Efir</h3>
+        <p class="muted tiny"><span class="live-dot"></span> Holat: <b id="live-status">O'chirilgan</b></p>
         <button class="primary" onclick="startLive()">🔴 Jonli boshlash</button>
-        <p>Tomoshabin: <b id="live-viewers">0</b></p>
+        <p class="mt">Tomoshabin: <b id="live-viewers">0</b></p>
         <div id="live-chat"></div>
-        <input id="live-in" placeholder="Jonli chatga yozing...">
+        <input id="live-in" placeholder="Jonli chatga yozing..." onkeydown="if(event.key==='Enter')sendLive()">
         <button onclick="sendLive()">Yuborish</button>
       </div>
 
+      <!-- ================= GROUPS ================= -->
       <div id="view-groups" class="view hidden">
         <h3>👥 Guruhlar</h3>
         <input id="g-name" placeholder="Guruh nomi">
+        <input id="g-desc" placeholder="Guruh tavsifi (ixtiyoriy)">
         <button class="primary" onclick="addGroup()">➕ Guruh yaratish</button>
         <div id="groups"></div>
       </div>
 
-      <div id="view-music" class="view hidden">
-        <h3>🎵 Musiqa</h3>
-        <div id="music-list"></div>
+      <!-- ================= MESSAGES ================= -->
+      <div id="view-messages" class="view hidden">
+        <h3>💬 Xabarlar</h3>
+        <input id="msg-to" placeholder="Kimga (username)">
+        <input id="msg-text" placeholder="Xabar matni..." onkeydown="if(event.key==='Enter')sendMessage()">
+        <button class="primary" onclick="sendMessage()">Yuborish →</button>
+        <div id="messages" class="mt"></div>
       </div>
 
+      <!-- ================= MUSIC ================= -->
+      <div id="view-music" class="view hidden">
+        <h3>🎵 Musiqa</h3>
+        <input id="music-name" placeholder="Qo'shiq nomi">
+        <input id="music-artist" placeholder="Ijrochi">
+        <button class="primary" onclick="addTrack()">➕ Qo'shiq qo'shish</button>
+        <div id="music-list" class="mt"></div>
+      </div>
+
+      <!-- ================= EVENTS ================= -->
       <div id="view-events" class="view hidden">
         <h3>📅 Tadbirlar</h3>
         <input id="e-name" placeholder="Tadbir nomi">
         <input id="e-date" type="date">
+        <input id="e-place" placeholder="Joy (ixtiyoriy)">
         <button class="primary" onclick="addEvent()">➕ Tadbir yaratish</button>
         <div id="events"></div>
       </div>
 
+      <!-- ================= JOBS ================= -->
       <div id="view-jobs" class="view hidden">
         <h3>💼 Ish</h3>
         <input id="j-title" placeholder="Lavozim: Designer">
         <input id="j-salary" placeholder="Maosh: $1000">
+        <input id="j-company" placeholder="Kompaniya (ixtiyoriy)">
         <button class="primary" onclick="addJob()">➕ Vakansiya qo'shish</button>
         <div id="jobs"></div>
       </div>
 
+      <!-- ================= ROOMS ================= -->
       <div id="view-rooms" class="view hidden">
         <h3>🎙 Ovozli Xonalar</h3>
         <input id="r-name" placeholder="Xona nomi">
+        <input id="r-topic" placeholder="Mavzu (ixtiyoriy)">
         <button class="primary" onclick="addRoom()">➕ Xona yaratish</button>
         <div id="rooms"></div>
       </div>
 
+      <!-- ================= PROFILE ================= -->
       <div id="view-profile" class="view hidden">
         <h3>👤 Profil</h3>
         <div id="my-profile"></div>
+
+        <label>Bio</label>
         <textarea id="bio-input" placeholder="Bio yozing..."></textarea>
         <button class="primary" onclick="saveBio()">Bio ni saqlash</button>
-        <h4>Mening postlarim</h4>
+
+        <h4>📊 Statistika</h4>
+        <div class="grid3" id="profile-stats"></div>
+
+        <h4>📝 Mening postlarim</h4>
         <div id="my-posts"></div>
       </div>
 
+      <!-- ================= SETTINGS ================= -->
+      <div id="view-settings" class="view hidden">
+        <h3>⚙️ Sozlamalar</h3>
+
+        <div class="item">
+          <b>🎨 Mavzu</b>
+          <p class="muted tiny">Yorug' yoki qorong'i rejim</p>
+          <button onclick="toggleTheme()">Almashtirish</button>
+        </div>
+
+        <div class="item">
+          <b>🌍 Til</b>
+          <p class="muted tiny">Interfeys tili</p>
+          <select id="settings-lang" onchange="changeLang(this.value)">
+            <option value="en">English</option>
+            <option value="uz">O'zbek</option>
+            <option value="ru">Русский</option>
+            <option value="zh">中文</option>
+            <option value="hi">हिन्दी</option>
+            <option value="it">Italiano</option>
+            <option value="es">Español</option>
+            <option value="fr">Français</option>
+            <option value="de">Deutsch</option>
+            <option value="ko">한국어</option>
+          </select>
+        </div>
+
+        <div class="item">
+          <b>🔔 Bildirishnomalar</b>
+          <p class="muted tiny">Yangi post va xabarlar haqida</p>
+          <button onclick="toggleNotifSetting()">Yoqish / O'chirish</button>
+        </div>
+
+        <div class="item">
+          <b>🗑 Ma'lumotlarni tozalash</b>
+          <p class="muted tiny">Barcha lokal ma'lumotlar o'chiriladi</p>
+          <button class="red" onclick="resetData()">Hammasini o'chirish</button>
+        </div>
+
+        <div class="item">
+          <b>📤 Eksport</b>
+          <p class="muted tiny">Ma'lumotlarni JSON ko'rinishida yuklab olish</p>
+          <button onclick="exportData()">JSON yuklab olish</button>
+        </div>
+      </div>
+
+      <!-- ================= CEO ================= -->
       <div id="view-ceo" class="view hidden">
         <h3>👑 CEO Panel <span class="badge">MAXFIY</span></h3>
-        <p style="color:#aaa">Faqat CEO ko'radi.</p>
-        <h4>Userlar</h4><div id="ceo-users"></div>
-        <h4>Obuna so'rovlari</h4><div id="ceo-subs"></div>
-        <h4>Faoliyat jurnali</h4><div id="ceo-log"></div>
+        <p class="muted tiny">Faqat CEO ko'radi.</p>
+
+        <div class="grid3 mt" id="ceo-stats"></div>
+
+        <h4>👥 Userlar</h4>
+        <div id="ceo-users"></div>
+
+        <h4>📩 Obuna so'rovlari</h4>
+        <div id="ceo-subs"></div>
+
+        <h4>📜 Faoliyat jurnali</h4>
+        <div id="ceo-log"></div>
       </div>
 
+      <!-- ================= ADMIN ================= -->
       <div id="view-admin" class="view hidden">
         <h3>🛠 Admin Panel</h3>
+
         <input id="s-name" placeholder="Mijoz ismi">
         <input id="s-phone" placeholder="Telefon +...">
-        <select id="s-plan"><option>Premium $4.99</option><option>Business $19.99</option><option>Ads Pro $49.99</option></select>
-        <select id="s-pay"><option>💳 【entity-Visa¦canonical_name=Visa】</option><option>💳 【entity-Mastercard¦canonical_name=Mastercard】</option><option> 【entity-PayPal¦canonical_name=PayPal】</option><option>Apple Pay</option><option> 【entity-Google Pay¦canonical_name=Google Pay】</option></select>
+        <select id="s-plan">
+          <option>Premium $4.99</option>
+          <option>Business $19.99</option>
+          <option>Ads Pro $49.99</option>
+        </select>
+        <select id="s-pay">
+          <option>💳 Visa</option>
+          <option>💳 Mastercard</option>
+          <option>💳 PayPal</option>
+          <option>💳 Apple Pay</option>
+          <option>💳 Google Pay</option>
+        </select>
         <input id="s-card" placeholder="Karta (faqat oxirgi 4 raqam saqlanadi)" maxlength="19">
+
         <button class="primary" onclick="addSub()">📩 So'rov yuborish (CEO ga)</button>
+
+        <h4>📋 So'rovlar</h4>
         <div id="subs"></div>
       </div>
+
     </section>
   </main>
-  <p style="text-align:center;color:#555;font-size:12px;margin-top:20px">VOICE © 2026 — Your Voice, The World 🌍 • Karta to'liq saqlanmaydi, faqat **** 1234 • CEO panel maxfiy</p>
+
+  <footer>
+    VOICE © 2026 — Your Voice, The World 🌍<br>
+    Karta to'liq saqlanmaydi, faqat **** 1234 • CEO panel maxfiy
+  </footer>
 </div>
 
+<div id="toasts"></div>
+<div id="modal-root"></div>
 <script>
-const DB_KEY='voice_db_v1';
-let db=JSON.parse(localStorage.getItem(DB_KEY)||'null')||{users:[{name:'CEO',username:'ceo11223344',pass:'11223344',role:'ceo',points:0,balance:0,streak:0,bio:''}],posts:[],videos:[],products:[],subs:[],ads:[],chat:[],leaderboard:[],stories:[],polls:[],groups:[],events:[],jobs:[],rooms:[],live:[],cart:0,log:['CEO hisob yaratildi']};
-let me=JSON.parse(localStorage.getItem('voice_me')||'null');
-const v=id=>document.getElementById(id).value.trim();
-const save=()=>{localStorage.setItem(DB_KEY,JSON.stringify(db));localStorage.setItem('voice_me',JSON.stringify(me));render();};
-function show(id,btn){document.querySelectorAll('.view').forEach(e=>e.classList.add('hidden'));var el=document.getElementById('view-'+id);if(el)el.classList.remove('hidden');if(btn){document.querySelectorAll('.side button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}}
-function msg(t){document.getElementById('auth-msg').textContent=t;}
-function changeLang(l){localStorage.setItem('voice_lang',l);}
-function register(){var u=v('a-user'),p=v('a-pass');if(!u||!p) return msg('Username va parol yozing');if(db.users.find(x=>x.username===u)) return msg('Bu username band');db.users.push({name:v('a-name')||u,username:u,pass:p,role:v('a-role'),points:0,balance:0,streak:0,bio:''});me=db.users.at(-1);db.log.push('Yangi user: '+u);save();msg('Xush kelibsiz, '+u);}
-function login(){var u=db.users.find(x=>x.username===v('a-user')&&x.pass===v('a-pass'));if(!u) return msg('Login yoki parol xato!');me=u;save();msg('Kirdingiz!');}
-function logout(){me=null;localStorage.removeItem('voice_me');location.reload();}
-function addPost(){if(!me) return alert('Avval kiring');db.posts.unshift({user:me.username,text:v('post-text'),img:v('post-img'),tags:v('post-tags'),likes:0});document.getElementById('post-text').value='';save();}
-function addVideo(){db.videos.unshift({title:v('v-title'),url:v('v-url'),likes:0,views:0});save();}
-function addProduct(){db.products.push({name:v('m-name'),price:v('m-price')});save();}
-function addAd(){db.ads.push({title:v('ad-title'),text:v('ad-text'),region:v('ad-region'),budget:+v('ad-budget')});save();}
-function calcROI(){var b=+v('ad-budget');document.getElementById('ad-budget-val').textContent=b;document.getElementById('roi').textContent='✨ Taxminiy: '+(b*40)+' korish, '+(b*2)+' klik, qaytish $'+(b*4)+' (4x ROI)';}
-function addSub(){var card=v('s-card').replace(/\D/g,'').slice(-4);db.subs.push({name:v('s-name'),phone:v('s-phone'),plan:v('s-plan'),pay:v('s-pay'),card:'**** '+card,status:'Pending'});db.log.push('Obuna sorovi: '+v('s-name'));save();}
-function withdraw(){if(!me)return;db.subs.push({name:me.username,plan:'Creator payout',status:'Pending'});alert("So'rov CEO ga yuborildi");save();}
-function doChallenge(){if(!me)return;me.points+=10;me.streak=(me.streak||0)+1;var u=db.users.find(x=>x.username===me.username);if(u){u.points=me.points;u.streak=me.streak;}save();}
-function askAI(){var q=v('chat-in');if(!q)return;db.chat.push({me:1,text:q});var a='Voice - bu xalqaro ijtimoiy tarmoq: Video, Oyin, AI Chat, Bozor, Reklama va Creator daromad bor.';var low=q.toLowerCase();if(low.includes('obuna')) a='Obuna: Premium $4.99, Business $19.99, Ads Pro $49.99. Admin paneldan sorov yuboring.';else if(low.includes('reklama')) a='Reklama kabinetida byudjet tanlang, 4x ROI kalkulyatori qaytishni hisoblaydi.';else if(low.includes('salom')) a='Salom! Voice ga xush kelibsiz!';db.chat.push({me:0,text:a});document.getElementById('chat-in').value='';save();}
-var gameStart=0,waiting=false;
-function gameClick(){var box=document.getElementById('game-box');if(!waiting){box.textContent='Kuting... 🔴';box.style.background='#dc2626';waiting=true;setTimeout(()=>{box.textContent='BOS! 🟢';box.style.background='#16a34a';gameStart=Date.now();},1500+Math.random()*2000);}else{var ms=Date.now()-gameStart;document.getElementById('game-result').textContent='Reaksiya: '+ms+' ms';if(me) db.leaderboard.push({user:me.username,ms});db.leaderboard.sort((a,b)=>a.ms-b.ms);waiting=false;box.textContent='BOSHLASH ⚡';box.style.background='linear-gradient(135deg,#dc2626,#ef4444)';save();}}
-var memFirst=null;
-function startMemory(){var cards=['🍎','🍎','🚀','🚀','🎵','🎵','⚡','⚡'].sort(()=>Math.random()-0.5);document.getElementById('memory').innerHTML=cards.map(c=>'<button onclick="flipMem(this,\''+c+'\')" style="font-size:24px;width:60px;height:60px">?</button>').join('');}
-function flipMem(btn,c){btn.textContent=c;if(!memFirst){memFirst={btn:btn,c:c};}else{if(memFirst.c!==c){setTimeout(()=>{memFirst.btn.textContent='?';btn.textContent='?';},600);}memFirst=null;}}
-function addStory(){db.stories.push({user:me?me.username:'guest',text:v('story-text')});save();}
-function addPoll(){db.polls.push({q:v('poll-q'),a:v('poll-a'),b:v('poll-b'),va:0,vb:0});save();}
-function startLive(){document.getElementById('live-viewers').textContent=Math.floor(Math.random()*500)+10;alert('Jonli efir boshlandi!');}
-function sendLive(){db.live.push({user:me?me.username:'guest',text:v('live-in')});save();}
-function addGroup(){db.groups.push({name:v('g-name'),members:1});save();}
-function addEvent(){db.events.push({name:v('e-name'),date:v('e-date'),count:0});save();}
-function addJob(){db.jobs.push({title:v('j-title'),salary:v('j-salary')});save();}
-function addRoom(){db.rooms.push({name:v('r-name'),listeners:0});save();}
-function saveBio(){if(!me)return;me.bio=v('bio-input');var u=db.users.find(x=>x.username===me.username);if(u)u.bio=me.bio;save();}
+'use strict';
+
+/* ============================================================
+   VOICE — APPLICATION CORE
+   ============================================================ */
+
+const DB_KEY   = 'voice_db_v2';
+const ME_KEY   = 'voice_me_v2';
+const LANG_KEY = 'voice_lang_v2';
+const THEME_KEY= 'voice_theme_v2';
+
+/* ------------------------------------------------------------
+   I18N DICTIONARY
+   ------------------------------------------------------------ */
+const I18N = {
+  en:{
+    tagline:'Your Voice, The World',
+    feed:'Feed', video:'Video', game:'Game', ai:'AI Chat',
+    challenge:'Challenge', creator:'Creator', ads:'Ads',
+    market:'Market', stories:'Stories', poll:'Poll',
+    live:'Live', groups:'Groups', music:'Music', events:'Events',
+    jobs:'Jobs', rooms:'Rooms', messages:'Messages',
+    profile:'Profile', settings:'Settings', ceo:'CEO Panel', admin:'Admin Panel',
+    login:'Login', register:'Register', logout:'Logout',
+    welcome:'Welcome back!', send:'Send', add:'Add', delete:'Delete',
+    save:'Save', cancel:'Cancel', search:'Search'
+  },
+  uz:{
+    tagline:'Ovozingiz, Dunyo',
+    feed:'Lenta', video:'Video', game:"O'yin", ai:'AI Chat',
+    challenge:'Topshiriq', creator:'Creator', ads:'Reklama',
+    market:'Bozor', stories:'Hikoyalar', poll:"So'rovnoma",
+    live:'Jonli', groups:'Guruhlar', music:'Musiqa', events:'Tadbirlar',
+    jobs:'Ish', rooms:'Xonalar', messages:'Xabarlar',
+    profile:'Profil', settings:'Sozlamalar', ceo:'CEO Panel', admin:'Admin Panel',
+    login:'Kirish', register:"Ro'yxatdan o'tish", logout:'Chiqish',
+    welcome:'Xush kelibsiz!', send:'Yuborish', add:"Qo'shish", delete:"O'chirish",
+    save:'Saqlash', cancel:'Bekor qilish', search:'Qidirish'
+  },
+  ru:{
+    tagline:'Твой голос, Мир',
+    feed:'Лента', video:'Видео', game:'Игра', ai:'ИИ Чат',
+    challenge:'Челлендж', creator:'Креатор', ads:'Реклама',
+    market:'Маркет', stories:'Истории', poll:'Опрос',
+    live:'Прямой эфир', groups:'Группы', music:'Музыка', events:'События',
+    jobs:'Работа', rooms:'Комнаты', messages:'Сообщения',
+    profile:'Профиль', settings:'Настройки', ceo:'Панель CEO', admin:'Админ',
+    login:'Вход', register:'Регистрация', logout:'Выход',
+    welcome:'Добро пожаловать!', send:'Отправить', add:'Добавить', delete:'Удалить',
+    save:'Сохранить', cancel:'Отмена', search:'Поиск'
+  },
+  zh:{
+    tagline:'你的声音，世界',
+    feed:'动态', video:'视频', game:'游戏', ai:'AI 聊天',
+    challenge:'挑战', creator:'创作者', ads:'广告',
+    market:'市场', stories:'故事', poll:'投票',
+    live:'直播', groups:'群组', music:'音乐', events:'活动',
+    jobs:'工作', rooms:'房间', messages:'消息',
+    profile:'个人资料', settings:'设置', ceo:'CEO 面板', admin:'管理面板',
+    login:'登录', register:'注册', logout:'退出',
+    welcome:'欢迎回来！', send:'发送', add:'添加', delete:'删除',
+    save:'保存', cancel:'取消', search:'搜索'
+  },
+  hi:{
+    tagline:'आपकी आवाज़, दुनिया',
+    feed:'फ़ीड', video:'वीडियो', game:'खेल', ai:'एआई चैट',
+    challenge:'चुनौती', creator:'क्रिएटर', ads:'विज्ञापन',
+    market:'बाज़ार', stories:'कहानियाँ', poll:'मतदान',
+    live:'लाइव', groups:'समूह', music:'संगीत', events:'कार्यक्रम',
+    jobs:'नौकरी', rooms:'कमरे', messages:'संदेश',
+    profile:'प्रोफ़ाइल', settings:'सेटिंग्स', ceo:'सीईओ पैनल', admin:'एडमिन पैनल',
+    login:'लॉगिन', register:'रजिस्टर', logout:'लॉगआउट',
+    welcome:'स्वागत है!', send:'भेजें', add:'जोड़ें', delete:'हटाएं',
+    save:'सहेजें', cancel:'रद्द करें', search:'खोजें'
+  },
+  it:{
+    tagline:'La Tua Voce, Il Mondo',
+    feed:'Feed', video:'Video', game:'Gioco', ai:'Chat AI',
+    challenge:'Sfida', creator:'Creator', ads:'Pubblicità',
+    market:'Mercato', stories:'Storie', poll:'Sondaggio',
+    live:'Live', groups:'Gruppi', music:'Musica', events:'Eventi',
+    jobs:'Lavoro', rooms:'Stanze', messages:'Messaggi',
+    profile:'Profilo', settings:'Impostazioni', ceo:'Pannello CEO', admin:'Admin',
+    login:'Accedi', register:'Registrati', logout:'Esci',
+    welcome:'Bentornato!', send:'Invia', add:'Aggiungi', delete:'Elimina',
+    save:'Salva', cancel:'Annulla', search:'Cerca'
+  },
+  es:{
+    tagline:'Tu Voz, El Mundo',
+    feed:'Feed', video:'Video', game:'Juego', ai:'Chat IA',
+    challenge:'Desafío', creator:'Creador', ads:'Anuncios',
+    market:'Mercado', stories:'Historias', poll:'Encuesta',
+    live:'En vivo', groups:'Grupos', music:'Música', events:'Eventos',
+    jobs:'Empleo', rooms:'Salas', messages:'Mensajes',
+    profile:'Perfil', settings:'Ajustes', ceo:'Panel CEO', admin:'Panel Admin',
+    login:'Entrar', register:'Registrarse', logout:'Salir',
+    welcome:'¡Bienvenido!', send:'Enviar', add:'Añadir', delete:'Eliminar',
+    save:'Guardar', cancel:'Cancelar', search:'Buscar'
+  },
+  fr:{
+    tagline:'Ta Voix, Le Monde',
+    feed:'Fil', video:'Vidéo', game:'Jeu', ai:'Chat IA',
+    challenge:'Défi', creator:'Créateur', ads:'Publicité',
+    market:'Marché', stories:'Histoires', poll:'Sondage',
+    live:'Direct', groups:'Groupes', music:'Musique', events:'Événements',
+    jobs:'Emploi', rooms:'Salles', messages:'Messages',
+    profile:'Profil', settings:'Paramètres', ceo:'Panneau CEO', admin:'Admin',
+    login:'Connexion', register:'Inscription', logout:'Déconnexion',
+    welcome:'Bon retour !', send:'Envoyer', add:'Ajouter', delete:'Supprimer',
+    save:'Enregistrer', cancel:'Annuler', search:'Rechercher'
+  },
+  de:{
+    tagline:'Deine Stimme, Die Welt',
+    feed:'Feed', video:'Video', game:'Spiel', ai:'KI-Chat',
+    challenge:'Herausforderung', creator:'Creator', ads:'Werbung',
+    market:'Markt', stories:'Storys', poll:'Umfrage',
+    live:'Live', groups:'Gruppen', music:'Musik', events:'Events',
+    jobs:'Jobs', rooms:'Räume', messages:'Nachrichten',
+    profile:'Profil', settings:'Einstellungen', ceo:'CEO-Panel', admin:'Admin-Panel',
+    login:'Anmelden', register:'Registrieren', logout:'Abmelden',
+    welcome:'Willkommen zurück!', send:'Senden', add:'Hinzufügen', delete:'Löschen',
+    save:'Speichern', cancel:'Abbrechen', search:'Suchen'
+  },
+  ko:{
+    tagline:'당신의 목소리, 세상',
+    feed:'피드', video:'비디오', game:'게임', ai:'AI 채팅',
+    challenge:'챌린지', creator:'크리에이터', ads:'광고',
+    market:'마켓', stories:'스토리', poll:'투표',
+    live:'라이브', groups:'그룹', music:'음악', events:'이벤트',
+    jobs:'일자리', rooms:'룸', messages:'메시지',
+    profile:'프로필', settings:'설정', ceo:'CEO 패널', admin:'관리자 패널',
+    login:'로그인', register:'회원가입', logout:'로그아웃',
+    welcome:'다시 오신 것을 환영합니다!', send:'보내기', add:'추가', delete:'삭제',
+    save:'저장', cancel:'취소', search:'검색'
+  }
+};
+
+/* ------------------------------------------------------------
+   DEFAULT DATABASE
+   ------------------------------------------------------------ */
+function defaultDB(){
+  return {
+    users:[
+      {
+        name:'CEO',
+        username:'ceo11223344',
+        pass:'11223344',
+        role:'ceo',
+        points:0,
+        balance:0,
+        streak:0,
+        bio:'VOICE asoschisi',
+        avatar:'C',
+        createdAt:Date.now()
+      }
+    ],
+    posts:[],
+    videos:[],
+    products:[],
+    subs:[],
+    ads:[],
+    chat:[],
+    leaderboard:[],
+    stories:[],
+    polls:[],
+    groups:[],
+    events:[],
+    jobs:[],
+    rooms:[],
+    live:[],
+    music:[
+      {name:'Voice Hit 1', artist:'VOICE Records', plays:0},
+      {name:'Voice Hit 2', artist:'VOICE Records', plays:0},
+      {name:'Voice Hit 3', artist:'VOICE Records', plays:0}
+    ],
+    messages:[],
+    notifications:[],
+    cart:[],
+    log:['CEO hisob yaratildi'],
+    settings:{ notify:true }
+  };
+}
+
+/* ------------------------------------------------------------
+   STATE
+   ------------------------------------------------------------ */
+let db   = load(DB_KEY) || defaultDB();
+let me   = load(ME_KEY) || null;
+let lang = localStorage.getItem(LANG_KEY) || 'en';
+let feedFilter = 'all';
+let liveRunning = false;
+
+/* ------------------------------------------------------------
+   STORAGE HELPERS
+   ------------------------------------------------------------ */
+function load(key){
+  try{
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : null;
+  }catch(e){
+    console.warn('load error', key, e);
+    return null;
+  }
+}
+
+function persist(){
+  try{
+    localStorage.setItem(DB_KEY, JSON.stringify(db));
+    if(me) localStorage.setItem(ME_KEY, JSON.stringify(me));
+  }catch(e){
+    console.warn('persist error', e);
+    toast('Saqlashda xatolik yuz berdi','err');
+  }
+}
+
+function save(){
+  persist();
+  render();
+}
+
+/* ------------------------------------------------------------
+   UTILITIES
+   ------------------------------------------------------------ */
+const $  = id => document.getElementById(id);
+const $$ = sel => Array.from(document.querySelectorAll(sel));
+const val = id => ($(id) ? $(id).value.trim() : '');
+
+function esc(s){
+  return String(s == null ? '' : s)
+    .replace(/&/g,'&amp;')
+    .replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;')
+    .replace(/'/g,'&#39;');
+}
+
+function uid(){
+  return Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+}
+
+function nowTime(){
+  const d = new Date();
+  return d.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+}
+
+function money(n){
+  return '$' + (Math.round(Number(n) * 100) / 100).toFixed(2);
+}
+
+function t(key){
+  return (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key;
+}
+
+/* ------------------------------------------------------------
+   TOAST
+   ------------------------------------------------------------ */
+function toast(message, type){
+  const root = $('toasts');
+  if(!root) return;
+  const el = document.createElement('div');
+  el.className = 'toast ' + (type || '');
+  el.textContent = message;
+  root.appendChild(el);
+  setTimeout(()=>{
+    el.style.opacity = '0';
+    el.style.transform = 'translateX(30px)';
+    el.style.transition = 'all .25s ease';
+    setTimeout(()=>el.remove(), 260);
+  }, 2600);
+}
+
+/* ------------------------------------------------------------
+   MODAL
+   ------------------------------------------------------------ */
+function openModal(title, bodyHTML, actionsHTML){
+  const root = $('modal-root');
+  root.innerHTML =
+    '<div class="modal-backdrop" onclick="if(event.target===this)closeModal()">' +
+      '<div class="modal">' +
+        '<h3>' + esc(title) + '</h3>' +
+        '<div class="mt">' + bodyHTML + '</div>' +
+        '<div class="row mt" style="justify-content:flex-end">' +
+          (actionsHTML || '<button class="ghost" onclick="closeModal()">Yopish</button>') +
+        '</div>' +
+      '</div>' +
+    '</div>';
+}
+
+function closeModal(){
+  $('modal-root').innerHTML = '';
+}
+
+/* ------------------------------------------------------------
+   THEME
+   ------------------------------------------------------------ */
+function applyTheme(theme){
+  document.documentElement.setAttribute('data-theme', theme);
+  localStorage.setItem(THEME_KEY, theme);
+  const btn = $('theme-btn');
+  if(btn) btn.textContent = theme === 'dark' ? '🌙' : '☀️';
+}
+
+function toggleTheme(){
+  const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+  applyTheme(cur === 'dark' ? 'light' : 'dark');
+  toast(cur === 'dark' ? '☀️ Yorug\' rejim' : '🌙 Qorong\'i rejim', 'ok');
+}
+
+/* ------------------------------------------------------------
+   LANGUAGE
+   ------------------------------------------------------------ */
+function changeLang(code){
+  lang = code;
+  localStorage.setItem(LANG_KEY, code);
+  const sel = $('lang');
+  if(sel) sel.value = code;
+  const sel2 = $('settings-lang');
+  if(sel2) sel2.value = code;
+  toast('🌍 ' + code.toUpperCase(), 'ok');
+  render();
+}
+
+/* ------------------------------------------------------------
+   NAVIGATION
+   ------------------------------------------------------------ */
+function show(id, btn){
+  $$('.view').forEach(v => v.classList.add('hidden'));
+  const el = $('view-' + id);
+  if(el) el.classList.remove('hidden');
+
+  if(btn){
+    $$('.side button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }else{
+    $$('.side button').forEach(b => {
+      const oc = b.getAttribute('onclick') || '';
+      if(oc.indexOf("show('" + id + "'") !== -1) b.classList.add('active');
+    });
+  }
+
+  $('notif-panel').classList.add('hidden');
+  render();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+/* ------------------------------------------------------------
+   AUTH
+   ------------------------------------------------------------ */
+function focusAuth(){
+  const el = $('a-user');
+  if(el) el.focus();
+}
+
+function authMsg(msg, color){
+  const el = $('auth-msg');
+  if(!el) return;
+  el.textContent = msg;
+  el.style.color = color || 'var(--yellow)';
+}
+
+function register(){
+  const name = val('a-name');
+  const user = val('a-user');
+  const pass = val('a-pass');
+  const role = val('a-role') || 'user';
+
+  if(!user || !pass){
+    authMsg('Username va parol yozing', 'var(--red-2)');
+    return;
+  }
+  if(user.length < 3){
+    authMsg('Username kamida 3 belgi bo\'lsin', 'var(--red-2)');
+    return;
+  }
+  if(pass.length < 4){
+    authMsg('Parol kamida 4 belgi bo\'lsin', 'var(--red-2)');
+    return;
+  }
+  if(db.users.find(x => x.username.toLowerCase() === user.toLowerCase())){
+    authMsg('Bu username band', 'var(--red-2)');
+    return;
+  }
+
+  const newUser = {
+    name: name || user,
+    username: user,
+    pass: pass,
+    role: role,
+    points: 0,
+    balance: 0,
+    streak: 0,
+    bio: '',
+    createdAt: Date.now()
+  };
+
+  db.users.push(newUser);
+  me = newUser;
+  db.log.push('Yangi user: ' + user + ' (' + role + ')');
+  pushNotification('🎉 Xush kelibsiz, @' + user + '!');
+  authMsg('Xush kelibsiz, ' + user, 'var(--green-2)');
+  save();
+  toast('✅ Hisob yaratildi', 'ok');
+}
+
+function login(){
+  const user = val('a-user');
+  const pass = val('a-pass');
+  const found = db.users.find(
+    x => x.username.toLowerCase() === user.toLowerCase() && x.pass === pass
+  );
+
+  if(!found){
+    authMsg('Login yoki parol xato!', 'var(--red-2)');
+    toast('❌ Login yoki parol xato', 'err');
+    return;
+  }
+
+  me = found;
+  authMsg('Kirdingiz!', 'var(--green-2)');
+  db.log.push('Login: ' + found.username);
+  save();
+  toast('👋 Xush kelibsiz, @' + found.username, 'ok');
+}
+
+function logout(){
+  if(me) db.log.push('Logout: ' + me.username);
+  me = null;
+  localStorage.removeItem(ME_KEY);
+  persist();
+  location.reload();
+}
+
+function requireAuth(action){
+  if(!me){
+    toast('Avval tizimga kiring', 'warn');
+    focusAuth();
+    return false;
+  }
+  return true;
+}
+
+/* ------------------------------------------------------------
+   NOTIFICATIONS
+   ------------------------------------------------------------ */
+function pushNotification(text){
+  db.notifications.unshift({text:text, time:nowTime(), id:uid()});
+  if(db.notifications.length > 40) db.notifications.length = 40;
+}
+
+function toggleNotifications(){
+  const panel = $('notif-panel');
+  panel.classList.toggle('hidden');
+  renderNotifications();
+}
+
+function renderNotifications(){
+  const el = $('notif-list');
+  if(!el) return;
+
+  if(!db.notifications.length){
+    el.innerHTML = '<div class="empty"><span class="icon">🔕</span>Bildirishnoma yo\'q</div>';
+    return;
+  }
+
+  el.innerHTML = db.notifications.slice(0,15).map(n =>
+    '<div class="item" style="margin:6px 0;padding:10px">' +
+      '<div style="font-size:13px">' + esc(n.text) + '</div>' +
+      '<div class="tiny muted">' + esc(n.time) + '</div>' +
+    '</div>'
+  ).join('');
+}
+
+function toggleNotifSetting(){
+  db.settings.notify = !db.settings.notify;
+  persist();
+  toast(db.settings.notify ? '🔔 Yoqildi' : '🔕 O\'chirildi', 'ok');
+}
+
+/* ------------------------------------------------------------
+   FEED
+   ------------------------------------------------------------ */
+function setFeedFilter(filter, el){
+  feedFilter = filter;
+  $$('#view-feed .chip').forEach(c => c.classList.remove('active'));
+  if(el) el.classList.add('active');
+  renderFeed();
+}
+
+function insertEmoji(){
+  const ta = $('post-text');
+  if(!ta) return;
+  ta.value += ' 😊';
+  ta.focus();
+}
+
+function clearComposer(){
+  ['post-text','post-img','post-tags'].forEach(id => { if($(id)) $(id).value = ''; });
+  toast('🧹 Tozalandi', 'ok');
+}
+
+function addPost(){
+  if(!requireAuth()) return;
+
+  const text = val('post-text');
+  if(!text){
+    toast('Post matni bo\'sh', 'warn');
+    return;
+  }
+
+  db.posts.unshift({
+    id: uid(),
+    user: me.username,
+    text: text,
+    img: val('post-img'),
+    tags: val('post-tags'),
+    likes: 0,
+    likedBy: [],
+    comments: [],
+    time: nowTime(),
+    createdAt: Date.now()
+  });
+
+  $('post-text').value = '';
+  $('post-img').value = '';
+  $('post-tags').value = '';
+
+  pushNotification('📝 Yangi post: @' + me.username);
+  db.log.push('Post: ' + me.username);
+  save();
+  toast('✅ Post qo\'shildi', 'ok');
+}
+
+function toggleLike(index){
+  if(!requireAuth()) return;
+  const p = db.posts[index];
+  if(!p) return;
+
+  if(!Array.isArray(p.likedBy)) p.likedBy = [];
+  const pos = p.likedBy.indexOf(me.username);
+
+  if(pos === -1){
+    p.likedBy.push(me.username);
+    p.likes = (p.likes || 0) + 1;
+  }else{
+    p.likedBy.splice(pos,1);
+    p.likes = Math.max(0, (p.likes || 1) - 1);
+  }
+
+  save();
+}
+
+function deletePost(index){
+  if(!requireAuth()) return;
+  const p = db.posts[index];
+  if(!p) return;
+
+  if(p.user !== me.username && me.role !== 'ceo' && me.role !== 'admin'){
+    toast('Ruxsat yo\'q', 'err');
+    return;
+  }
+
+  if(!confirm('Postni o\'chirishni tasdiqlaysizmi?')) return;
+
+  db.posts.splice(index,1);
+  db.log.push('Post o\'chirildi: ' + p.user);
+  save();
+  toast('🗑 O\'chirildi', 'ok');
+}
+
+function commentPost(index){
+  if(!requireAuth()) return;
+  const p = db.posts[index];
+  if(!p) return;
+
+  openModal('💬 Izoh qoldirish',
+    '<textarea id="cmt-text" placeholder="Izohingizni yozing..." rows="3"></textarea>',
+    '<button class="ghost" onclick="closeModal()">Bekor</button>' +
+    '<button class="primary" onclick="submitComment(' + index + ')">Yuborish</button>'
+  );
+}
+
+function submitComment(index){
+  const text = val('cmt-text');
+  if(!text){
+    toast('Izoh bo\'sh', 'warn');
+    return;
+  }
+
+  const p = db.posts[index];
+  if(!p) return;
+  if(!Array.isArray(p.comments)) p.comments = [];
+
+  p.comments.push({user: me.username, text:text, time:nowTime()});
+  closeModal();
+  save();
+  toast('💬 Izoh qo\'shildi', 'ok');
+}
+
+function renderFeed(){
+  const el = $('posts');
+  if(!el) return;
+
+  let list = db.posts.slice();
+
+  if(feedFilter === 'mine'){
+    list = list.filter(p => me && p.user === me.username);
+  }else if(feedFilter === 'popular'){
+    list = list.sort((a,b) => (b.likes||0) - (a.likes||0));
+  }else if(feedFilter === 'media'){
+    list = list.filter(p => p.img);
+  }
+
+  if(!list.length){
+    el.innerHTML = '<div class="empty"><span class="icon">📭</span>Hali post yo\'q. Birinchi bo\'lib yozing!</div>';
+    return;
+  }
+
+  el.innerHTML = list.map(p => {
+    const realIndex = db.posts.indexOf(p);
+    const liked = me && Array.isArray(p.likedBy) && p.likedBy.indexOf(me.username) !== -1;
+    const comments = Array.isArray(p.comments) ? p.comments : [];
+
+    return '<div class="post">' +
+      '<div class="post-head">' +
+        '<div class="avatar">' + esc((p.user||'V')[0].toUpperCase()) + '</div>' +
+        '<div style="flex:1">' +
+          '<b>@' + esc(p.user) + '</b>' +
+          '<div class="tiny muted">' + esc(p.time || '') + '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="post-body">' + esc(p.text) + '</div>' +
+      (p.img ? '<img src="' + esc(p.img) + '" alt="post" onerror="this.style.display=\'none\'">' : '') +
+      (p.tags ? '<div class="post-tags">' + esc(p.tags) + '</div>' : '') +
+      '<div class="post-actions">' +
+        '<button class="' + (liked ? 'liked' : '') + '" onclick="toggleLike(' + realIndex + ')">' +
+          (liked ? '💖' : '❤️') + ' ' + (p.likes || 0) +
+        '</button>' +
+        '<button onclick="commentPost(' + realIndex + ')">💬 ' + comments.length + '</button>' +
+        '<button onclick="deletePost(' + realIndex + ')">🗑 O\'chirish</button>' +
+      '</div>' +
+      (comments.length
+        ? '<div class="mt tiny">' + comments.slice(-3).map(c =>
+            '<div style="padding:4px 0;border-top:1px solid var(--line)">' +
+              '<b>@' + esc(c.user) + '</b>: ' + esc(c.text) +
+            '</div>'
+          ).join('') + '</div>'
+        : '') +
+    '</div>';
+  }).join('');
+}
+
+/* ------------------------------------------------------------
+   VIDEO
+   ------------------------------------------------------------ */
+function addVideo(){
+  if(!requireAuth()) return;
+
+  const title = val('v-title');
+  const url = val('v-url');
+
+  if(!title || !url){
+    toast('Sarlavha va link kerak', 'warn');
+    return;
+  }
+
+  db.videos.unshift({
+    id: uid(),
+    title: title,
+    url: url,
+    desc: val('v-desc'),
+    cat: val('v-cat') || '🎵 Musiqa',
+    user: me.username,
+    likes: 0,
+    views: 0,
+    time: nowTime()
+  });
+
+  ['v-title','v-url','v-desc'].forEach(id => { if($(id)) $(id).value = ''; });
+
+  db.log.push('Video: ' + title);
+  save();
+  toast('🎬 Video qo\'shildi', 'ok');
+}
+
+function renderVideos(){
+  const el = $('videos');
+  if(!el) return;
+
+  if(!db.videos.length){
+    el.innerHTML = '<div class="empty"><span class="icon">🎬</span>Video yo\'q</div>';
+    return;
+  }
+
+  el.innerHTML = db.videos.map((v,i) =>
+    '<div class="item">' +
+      '<div class="row between">' +
+        '<b>' + esc(v.title) + '</b>' +
+        '<span class="badge">' + esc(v.cat || '') + '</span>' +
+      '</div>' +
+      (v.desc ? '<div class="tiny muted mt">' + esc(v.desc) + '</div>' : '') +
+      '<div class="tiny mt"><a href="' + esc(v.url) + '" target="_blank" rel="noopener">' + esc(v.url) + '</a></div>' +
+      '<div class="post-actions">' +
+        '<button onclick="likeVideo(' + i + ')">❤️ ' + (v.likes||0) + '</button>' +
+        '<button onclick="viewVideo(' + i + ')">👁 ' + (v.views||0) + ' Ko\'rish</button>' +
+        '<button onclick="deleteVideo(' + i + ')">🗑</button>' +
+      '</div>' +
+      '<div class="tiny muted">@' + esc(v.user || 'anonim') + ' • ' + esc(v.time || '') + '</div>' +
+    '</div>'
+  ).join('');
+}
+
+function likeVideo(i){
+  if(!requireAuth()) return;
+  db.videos[i].likes = (db.videos[i].likes || 0) + 1;
+  save();
+}
+
+function viewVideo(i){
+  db.videos[i].views = (db.videos[i].views || 0) + 1;
+  save();
+  window.open(db.videos[i].url, '_blank', 'noopener');
+}
+
+function deleteVideo(i){
+  if(!requireAuth()) return;
+  const v = db.videos[i];
+  if(v.user !== me.username && me.role !== 'ceo' && me.role !== 'admin'){
+    toast('Ruxsat yo\'q', 'err');
+    return;
+  }
+  db.videos.splice(i,1);
+  save();
+  toast('🗑 O\'chirildi', 'ok');
+}
+
+/* ------------------------------------------------------------
+   GAME — REACTION
+   ------------------------------------------------------------ */
+let gameStart = 0;
+let waiting = false;
+
+function gameClick(){
+  const box = $('game-box');
+  if(!box) return;
+
+  if(!waiting){
+    box.textContent = 'Kuting... 🔴';
+    box.style.background = 'linear-gradient(135deg,#dc2626,#ef4444)';
+    waiting = true;
+    gameStart = 0;
+
+    setTimeout(() => {
+      if(!waiting) return;
+      box.textContent = 'BOS! 🟢';
+      box.style.background = 'linear-gradient(135deg,#16a34a,#22c55e)';
+      gameStart = Date.now();
+    }, 1500 + Math.random() * 2000);
+
+  }else{
+    if(!gameStart){
+      toast('Tohir turing...', 'warn');
+      return;
+    }
+
+    const ms = Date.now() - gameStart;
+    $('game-result').textContent = '⚡ Reaksiya: ' + ms + ' ms';
+
+    if(me){
+      db.leaderboard.push({user:me.username, ms:ms, time:nowTime()});
+      db.leaderboard.sort((a,b) => a.ms - b.ms);
+      if(db.leaderboard.length > 50) db.leaderboard.length = 50;
+    }
+
+    waiting = false;
+    gameStart = 0;
+    box.textContent = 'BOSHLASH ⚡';
+    box.style.background = 'linear-gradient(135deg,#dc2626,#ef4444)';
+    save();
+    toast('⏱ ' + ms + ' ms', 'ok');
+  }
+}
+
+function renderLeaderboard(){
+  const el = $('leaderboard');
+  if(!el) return;
+
+  if(!db.leaderboard.length){
+    el.innerHTML = '<div class="empty"><span class="icon">🏆</span>Hali natija yo\'q</div>';
+    return;
+  }
+
+  const medals = ['🥇','🥈','🥉'];
+
+  el.innerHTML = db.leaderboard.slice(0,10).map((l,i) =>
+    '<div class="item" style="display:flex;justify-content:space-between;padding:10px 14px">' +
+      '<span>' + (medals[i] || (i+1) + '.') + ' @' + esc(l.user) + '</span>' +
+      '<b>' + l.ms + ' ms</b>' +
+    '</div>'
+  ).join('');
+}
+
+/* ------------------------------------------------------------
+   GAME — MEMORY
+   ------------------------------------------------------------ */
+let memFirst = null;
+let memLock = false;
+let memMatched = 0;
+
+function startMemory(){
+  const cards = ['🍎','🍎','🚀','🚀','🎵','🎵','⚡','⚡']
+    .sort(() => Math.random() - 0.5);
+
+  memFirst = null;
+  memLock = false;
+  memMatched = 0;
+
+  const el = $('memory');
+  if(!el) return;
+
+  el.innerHTML = cards.map((c,i) =>
+    '<button class="memory-card" data-card="' + esc(c) + '" onclick="flipMem(this)">?</button>'
+  ).join('');
+
+  if($('memory-result')) $('memory-result').textContent = '';
+}
+
+function flipMem(btn){
+  if(memLock) return;
+  if(btn.classList.contains('matched')) return;
+  if(btn.classList.contains('flipped')) return;
+
+  btn.textContent = btn.dataset.card;
+  btn.classList.add('flipped');
+
+  if(!memFirst){
+    memFirst = btn;
+    return;
+  }
+
+  if(memFirst.dataset.card === btn.dataset.card){
+    memFirst.classList.add('matched');
+    btn.classList.add('matched');
+    memFirst = null;
+    memMatched++;
+
+    if(memMatched === 4){
+      if($('memory-result')) $('memory-result').textContent = '🎉 Barcha juftliklar topildi!';
+      toast('🎉 G\'alaba!', 'ok');
+    }
+    return;
+  }
+
+  memLock = true;
+  const first = memFirst;
+  memFirst = null;
+
+  setTimeout(() => {
+    first.textContent = '?';
+    first.classList.remove('flipped');
+    btn.textContent = '?';
+    btn.classList.remove('flipped');
+    memLock = false;
+  }, 650);
+}
+
+/* ------------------------------------------------------------
+   AI CHAT
+   ------------------------------------------------------------ */
+function askAI(){
+  const q = val('chat-in');
+  if(!q) return;
+
+  db.chat.push({me:1, text:q});
+  const answer = aiReply(q);
+  db.chat.push({me:0, text:answer});
+
+  if($('chat-in')) $('chat-in').value = '';
+  save();
+}
+
+function quickAsk(text){
+  if($('chat-in')) $('chat-in').value = text;
+  askAI();
+}
+
+function aiReply(q){
+  const low = q.toLowerCase();
+
+  if(low.includes('salom') || low.includes('hello') || low.includes('hi')){
+    return 'Salom! 👋 VOICE ga xush kelibsiz! Sizga qanday yordam bera olaman?';
+  }
+  if(low.includes('obuna') || low.includes('subscription') || low.includes('narx')){
+    return 'Obuna rejalari: 💎 Premium $4.99/oy, 🚀 Business $19.99/oy, 📣 Ads Pro $49.99/oy. Admin panel orqali so\'rov yuboring.';
+  }
+  if(low.includes('reklama') || low.includes('ads')){
+    return '📣 Reklama kabinetida byudjet tanlang — 4x ROI kalkulyatori qaytishni hisoblaydi. Har $1 = 40 ko\'rish, 2 klik, $4 qaytish.';
+  }
+  if(low.includes('creator') || low.includes('daromad')){
+    return '💰 Creator dasturi: har 1000 ko\'rish = $2. Balansdan pul yechish so\'rovini yuborishingiz mumkin.';
+  }
+  if(low.includes('video')){
+    return '🎬 Video bo\'limida YouTube yoki mp4 link qo\'shishingiz mumkin.';
+  }
+  if(low.includes('oyin') || low.includes('game')){
+    return '🎮 Reaksiya va Xotira o\'yinlari mavjud. Reyting top-10 da o\'z natijangizni ko\'ring!';
+  }
+  if(low.includes('bozor') || low.includes('market')){
+    return '🛒 Bozor bo\'limida mahsulot qo\'shish va savatga qo\'shish mumkin.';
+  }
+  if(low.includes('voice nima') || low.includes('what is voice')){
+    return 'VOICE — bu xalqaro ijtimoiy tarmoq: Video, O\'yin, AI Chat, Bozor, Reklama va Creator daromad — hammasi bir joyda.';
+  }
+  if(low.includes('rahmat') || low.includes('thanks')){
+    return 'Arzimaydi! 😊 Yana savolingiz bo\'lsa, yozing.';
+  }
+
+  return '🤖 Savolingiz qabul qilindi. VOICE haqida: Video, O\'yin, AI Chat, Bozor, Reklama va Creator daromad — barchasi bir joyda. Aniqroq savol bering: "obuna", "reklama", "creator".';
+}
+
+function clearChat(){
+  db.chat = [];
+  save();
+  toast('🧹 Chat tozalandi', 'ok');
+}
+
+function renderChat(){
+  const el = $('chat');
+  if(!el) return;
+
+  if(!db.chat.length){
+    el.innerHTML = '<div class="empty"><span class="icon">🤖</span>Savol bering — AI javob beradi</div>';
+    return;
+  }
+
+  el.innerHTML = db.chat.map(c =>
+    '<div class="bubble ' + (c.me ? 'me' : 'ai') + '">' +
+      '<b>' + (c.me ? 'Siz' : 'Voice AI') + '</b>' +
+      esc(c.text) +
+    '</div>'
+  ).join('');
+
+  el.scrollTop = el.scrollHeight;
+}
+
+/* ------------------------------------------------------------
+   CHALLENGE
+   ------------------------------------------------------------ */
+function doChallenge(){
+  if(!requireAuth()) return;
+
+  me.points = (me.points || 0) + 10;
+  me.streak = (me.streak || 0) + 1;
+
+  const u = db.users.find(x => x.username === me.username);
+  if(u){
+    u.points = me.points;
+    u.streak = me.streak;
+  }
+
+  pushNotification('🎯 +10 ball! Jami: ' + me.points);
+  db.log.push('Challenge: ' + me.username + ' +10');
+  save();
+  toast('🎯 +10 ball!', 'ok');
+}
+
+function renderChallenge(){
+  const txt = $('challenge-text');
+  if(txt){
+    txt.textContent = 'Bugungi topshiriq: 1 ta post yozing, 1 ta video qo\'shing, 1 marta o\'yin o\'ynang.';
+  }
+  if($('points')) $('points').textContent = (me && me.points) || 0;
+  if($('streak')) $('streak').textContent = (me && me.streak) || 0;
+
+  const list = $('challenge-list');
+  if(!list) return;
+
+  const items = [
+    {icon:'📝', text:'Post yozish', done: db.posts.some(p => me && p.user === me.username)},
+    {icon:'🎬', text:'Video qo\'shish', done: db.videos.some(v => me && v.user === me.username)},
+    {icon:'🎮', text:'O\'yin o\'ynash', done: db.leaderboard.some(l => me && l.user === me.username)},
+    {icon:'💬', text:'AI bilan suhbat', done: db.chat.some(c => c.me === 1)}
+  ];
+
+  list.innerHTML = items.map(i =>
+    '<div class="item" style="display:flex;justify-content:space-between;padding:10px 14px">' +
+      '<span>' + i.icon + ' ' + i.text + '</span>' +
+      '<span>' + (i.done ? '✅' : '⬜') + '</span>' +
+    '</div>'
+  ).join('');
+}
+
+/* ------------------------------------------------------------
+   CREATOR
+   ------------------------------------------------------------ */
+function renderCreator(){
+  const views = db.videos.reduce((s,v) => s + (v.views||0), 0);
+  const balance = (me && me.balance) || 0;
+
+  if($('balance')) $('balance').textContent = balance.toFixed(2);
+  if($('creator-views')) $('creator-views').textContent = views;
+
+  const el = $('withdraw-list');
+  if(!el) return;
+
+  const list = db.subs.filter(s => s.plan === 'Creator payout');
+
+  if(!list.length){
+    el.innerHTML = '<div class="empty"><span class="icon">📜</span>To\'lov tarixi bo\'sh</div>';
+    return;
+  }
+
+  el.innerHTML = list.map(s =>
+    '<div class="item" style="display:flex;justify-content:space-between">' +
+      '<span>' + esc(s.name) + '</span>' +
+      '<span class="badge ' + (s.status === 'Approved' ? 'green' : s.status === 'Rejected' ? 'red' : 'gray') + '">' +
+        esc(s.status) +
+      '</span>' +
+    '</div>'
+  ).join('');
+}
+
+function withdraw(){
+  if(!requireAuth()) return;
+
+  const amount = Number(val('wd-amount')) || 0;
+
+  if(amount <= 0){
+    toast('Summani kiriting', 'warn');
+    return;
+  }
+  if(amount > (me.balance || 0)){
+    toast('Balans yetarli emas', 'err');
+    return;
+  }
+
+  db.subs.push({
+    name: me.username,
+    plan: 'Creator payout',
+    amount: amount,
+    status: 'Pending',
+    time: nowTime()
+  });
+
+  db.log.push('Payout so\'rovi: ' + me.username + ' $' + amount);
+  if($('wd-amount')) $('wd-amount').value = '';
+  save();
+  toast('💸 So\'rov CEO ga yuborildi', 'ok');
+}
+
+/* ------------------------------------------------------------
+   ADS
+   ------------------------------------------------------------ */
+function calcROI(){
+  const b = Number(val('ad-budget')) || 100;
+  if($('ad-budget-val')) $('ad-budget-val').textContent = b;
+
+  const roi = $('roi');
+  if(roi){
+    roi.innerHTML =
+      '✨ Taxminiy: <b>' + (b * 40) + '</b> ko\'rish, ' +
+      '<b>' + (b * 2) + '</b> klik, ' +
+      'qaytish <b>' + money(b * 4) + '</b> (4x ROI)';
+  }
+}
+
+function addAd(){
+  if(!requireAuth()) return;
+
+  const title = val('ad-title');
+  if(!title){
+    toast('Sarlavha kiriting', 'warn');
+    return;
+  }
+
+  db.ads.unshift({
+    id: uid(),
+    title: title,
+    text: val('ad-text'),
+    region: val('ad-region') || '🌍 Global',
+    budget: Number(val('ad-budget')) || 100,
+    user: me.username,
+    status: 'Faol',
+    time: nowTime()
+  });
+
+  ['ad-title','ad-text'].forEach(id => { if($(id)) $(id).value = ''; });
+
+  db.log.push('Reklama: ' + title);
+  save();
+  toast('🚀 Reklama yaratildi', 'ok');
+}
+
+function renderAds(){
+  const el = $('ads-list');
+  if(!el) return;
+
+  if(!db.ads.length){
+    el.innerHTML = '<div class="empty"><span class="icon">📣</span>Kampaniya yo\'q</div>';
+    return;
+  }
+
+  el.innerHTML = db.ads.map(a =>
+    '<div class="item">' +
+      '<div class="row between">' +
+        '<span class="ad-badge">REKLAMA</span>' +
+        '<span class="tiny muted">' + esc(a.time || '') + '</span>' +
+      '</div>' +
+      '<b class="mt" style="display:block">' + esc(a.title) + '</b>' +
+      (a.text ? '<div class="tiny muted">' + esc(a.text) + '</div>' : '') +
+      '<div class="tiny mt">🌍 ' + esc(a.region) + ' • 💵 ' + money(a.budget) + '</div>' +
+    '</div>'
+  ).join('');
+}
+
+/* ------------------------------------------------------------
+   MARKET
+   ------------------------------------------------------------ */
+function addProduct(){
+  if(!requireAuth()) return;
+
+  const name = val('m-name');
+  const price = Number(val('m-price'));
+
+  if(!name || !price){
+    toast('Nom va narx kiriting', 'warn');
+    return;
+  }
+
+  db.products.push({
+    id: uid(),
+    name: name,
+    price: price,
+    desc: val('m-desc'),
+    user: me.username,
+    time: nowTime()
+  });
+
+  ['m-name','m-price','m-desc'].forEach(id => { if($(id)) $(id).value = ''; });
+
+  save();
+  toast('🛒 Mahsulot qo\'shildi', 'ok');
+}
+
+function addToCart(i){
+  db.cart.push(db.products[i].id);
+  save();
+  toast('🛒 Savatga qo\'shildi', 'ok');
+}
+
+function renderMarket(){
+  const el = $('products');
+  if(!el) return;
+
+  if(!db.products.length){
+    el.innerHTML = '<div class="empty"><span class="icon">🛒</span>Mahsulot yo\'q</div>';
+  }else{
+    el.innerHTML = db.products.map((p,i) =>
+      '<div class="product-card">' +
+        '<div class="product-thumb">📦</div>' +
+        '<b>' + esc(p.name) + '</b>' +
+        (p.desc ? '<div class="tiny muted">' + esc(p.desc) + '</div>' : '') +
+        '<div class="price">' + money(p.price) + '</div>' +
+        '<button class="primary sm" onclick="addToCart(' + i + ')">Savatga</button>' +
+      '</div>'
+    ).join('');
+  }
+
+  const total = db.cart.reduce((sum, id) => {
+    const p = db.products.find(x => x.id === id);
+    return sum + (p ? p.price : 0);
+  }, 0);
+
+  if($('cart')) $('cart').textContent = db.cart.length;
+  if($('cart-total')) $('cart-total').textContent = total.toFixed(2);
+}
+
+/* ------------------------------------------------------------
+   STORIES
+   ------------------------------------------------------------ */
+function addStory(){
+  if(!requireAuth()) return;
+
+  const text = val('story-text');
+  if(!text){
+    toast('Hikoya matnini yozing', 'warn');
+    return;
+  }
+
+  db.stories.unshift({
+    id: uid(),
+    user: me.username,
+    text: text,
+    time: nowTime()
+  });
+
+  if($('story-text')) $('story-text').value = '';
+  save();
+  toast('📖 Hikoya qo\'shildi', 'ok');
+}
+
+function renderStories(){
+  const el = $('stories');
+  if(!el) return;
+
+  if(!db.stories.length){
+    el.innerHTML = '<div class="empty"><span class="icon">📖</span>Hikoya yo\'q</div>';
+    return;
+  }
+
+  el.innerHTML = db.stories.map(s =>
+    '<div class="item">' +
+      '<div class="row"><div class="avatar sm">' + esc(s.user[0].toUpperCase()) + '</div>' +
+      '<b>@' + esc(s.user) + '</b><span class="tiny muted">' + esc(s.time||'') + '</span></div>' +
+      '<p style="margin-top:6px">' + esc(s.text) + '</p>' +
+    '</div>'
+  ).join('');
+}
+
+/* ------------------------------------------------------------
+   POLL
+   ------------------------------------------------------------ */
+function addPoll(){
+  if(!requireAuth()) return;
+
+  const q = val('poll-q');
+  const a = val('poll-a');
+  const b = val('poll-b');
+
+  if(!q || !a || !b){
+    toast('Barcha maydonlarni to\'ldiring', 'warn');
+    return;
+  }
+
+  db.polls.unshift({
+    id: uid(),
+    q: q,
+    a: a,
+    b: b,
+    va: 0,
+    vb: 0,
+    user: me.username
+  });
+
+  ['poll-q','poll-a','poll-b'].forEach(id => { if($(id)) $(id).value = ''; });
+  save();
+  toast('📊 So\'rovnoma yaratildi', 'ok');
+}
+
+function votePoll(i, side){
+  const p = db.polls[i];
+  if(!p) return;
+
+  if(side === 'a') p.va = (p.va||0) + 1;
+  else p.vb = (p.vb||0) + 1;
+
+  save();
+}
+
+function renderPolls(){
+  const el = $('polls');
+  if(!el) return;
+
+  if(!db.polls.length){
+    el.innerHTML = '<div class="empty"><span class="icon">📊</span>So\'rovnoma yo\'q</div>';
+    return;
+  }
+
+  el.innerHTML = db.polls.map((p,i) => {
+    const total = (p.va||0) + (p.vb||0) || 1;
+    const pa = Math.round(((p.va||0) / total) * 100);
+    const pb = Math.round(((p.vb||0) / total) * 100);
+
+    return '<div class="item">' +
+      '<b>' + esc(p.q) + '</b>' +
+      '<div class="mt">' +
+        '<button class="sm" onclick="votePoll(' + i + ',\'a\')">' + esc(p.a) + ' (' + (p.va||0) + ')</button>' +
+        '<div class="poll-bar"><span style="width:' + pa + '%"></span></div>' +
+      '</div>' +
+      '<div class="mt">' +
+        '<button class="sm" onclick="votePoll(' + i + ',\'b\')">' + esc(p.b) + ' (' + (p.vb||0) + ')</button>' +
+        '<div class="poll-bar"><span style="width:' + pb + '%"></span></div>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+}
+
+/* ------------------------------------------------------------
+   LIVE
+   ------------------------------------------------------------ */
+function startLive(){
+  if(!requireAuth()) return;
+
+  liveRunning = !liveRunning;
+
+  if($('live-status')) $('live-status').textContent = liveRunning ? 'JONLI 🔴' : 'O\'chirilgan';
+  if($('live-viewers')) $('live-viewers').textContent = liveRunning ? Math.floor(Math.random()*500)+10 : 0;
+
+  toast(liveRunning ? '🔴 Jonli efir boshlandi!' : '⏹ Efir to\'xtatildi', liveRunning ? 'ok' : 'warn');
+}
+
+function sendLive(){
+  if(!requireAuth()) return;
+
+  const text = val('live-in');
+  if(!text) return;
+
+  db.live.push({user: me.username, text: text, time: nowTime()});
+  if($('live-in')) $('live-in').value = '';
+  save();
+}
+
+function renderLive(){
+  const el = $('live-chat');
+  if(!el) return;
+
+  if(!db.live.length){
+    el.innerHTML = '<div class="empty"><span class="icon">💬</span>Chat bo\'sh</div>';
+    return;
+  }
+
+  el.innerHTML = db.live.slice(-50).map(l =>
+    '<p><b>@' + esc(l.user) + ':</b> ' + esc(l.text) + '</p>'
+  ).join('');
+
+  el.scrollTop = el.scrollHeight;
+}
+
+/* ------------------------------------------------------------
+   GROUPS
+   ------------------------------------------------------------ */
+function addGroup(){
+  if(!requireAuth()) return;
+
+  const name = val('g-name');
+  if(!name){
+    toast('Guruh nomini kiriting', 'warn');
+    return;
+  }
+
+  db.groups.push({
+    id: uid(),
+    name: name,
+    desc: val('g-desc'),
+    members: 1,
+    owner: me.username
+  });
+
+  ['g-name','g-desc'].forEach(id => { if($(id)) $(id).value = ''; });
+  save();
+  toast('👥 Guruh yaratildi', 'ok');
+}
+
+function renderGroups(){
+  const el = $('groups');
+  if(!el) return;
+
+  if(!db.groups.length){
+    el.innerHTML = '<div class="empty"><span class="icon">👥</span>Guruh yo\'q</div>';
+    return;
+  }
+
+  el.innerHTML = db.groups.map(g =>
+    '<div class="item row between">' +
+      '<div>' +
+        '<b>👥 ' + esc(g.name) + '</b>' +
+        (g.desc ? '<div class="tiny muted">' + esc(g.desc) + '</div>' : '') +
+        '<div class="tiny muted">' + (g.members||1) + ' azo</div>' +
+      '</div>' +
+      '<button class="sm">Kirish</button>' +
+    '</div>'
+  ).join('');
+}
+
+/* ------------------------------------------------------------
+   MESSAGES
+   ------------------------------------------------------------ */
+function sendMessage(){
+  if(!requireAuth()) return;
+
+  const to = val('msg-to').replace('@','');
+  const text = val('msg-text');
+
+  if(!to || !text){
+    toast('Kimga va xabar matnini kiriting', 'warn');
+    return;
+  }
+
+  db.messages.push({
+    id: uid(),
+    from: me.username,
+    to: to,
+    text: text,
+    time: nowTime()
+  });
+
+  if($('msg-text')) $('msg-text').value = '';
+  save();
+  toast('💬 Yuborildi', 'ok');
+}
+
+function renderMessages(){
+  const el = $('messages');
+  if(!el) return;
+
+  const mine = db.messages.filter(m => me && (m.from === me.username || m.to === me.username));
+
+  if(!mine.length){
+    el.innerHTML = '<div class="empty"><span class="icon">💬</span>Xabar yo\'q</div>';
+    return;
+  }
+
+  el.innerHTML = mine.slice(-30).map(m =>
+    '<div class="item" style="padding:10px 14px">' +
+      '<div class="tiny muted">' + esc(m.from) + ' → ' + esc(m.to) + ' • ' + esc(m.time) + '</div>' +
+      '<div>' + esc(m.text) + '</div>' +
+    '</div>'
+  ).join('');
+}
+
+/* ------------------------------------------------------------
+   MUSIC
+   ------------------------------------------------------------ */
+function addTrack(){
+  if(!requireAuth()) return;
+
+  const name = val('music-name');
+  if(!name){
+    toast('Qo\'shiq nomini kiriting', 'warn');
+    return;
+  }
+
+  db.music.push({
+    name: name,
+    artist: val('music-artist') || me.username,
+    plays: 0
+  });
+
+  ['music-name','music-artist'].forEach(id => { if($(id)) $(id).value = ''; });
+  save();
+  toast('🎵 Qo\'shiq qo\'shildi', 'ok');
+}
+
+function playTrack(i){
+  db.music[i].plays = (db.music[i].plays || 0) + 1;
+  save();
+  toast('▶ ' + db.music[i].name, 'ok');
+}
+
+function renderMusic(){
+  const el = $('music-list');
+  if(!el) return;
+
+  if(!db.music.length){
+    el.innerHTML = '<div class="empty"><span class="icon">🎵</span>Musiqa yo\'q</div>';
+    return;
+  }
+
+  el.innerHTML = db.music.map((m,i) =>
+    '<div class="track">' +
+      '<div class="cover">🎵</div>' +
+      '<div class="meta">' +
+        '<b>' + esc(m.name) + '</b>' +
+        '<small>' + esc(m.artist) + ' • ' + (m.plays||0) + ' play</small>' +
+      '</div>' +
+      '<button class="sm" onclick="playTrack(' + i + ')">▶</button>' +
+    '</div>'
+  ).join('');
+}
+
+/* ------------------------------------------------------------
+   EVENTS
+   ------------------------------------------------------------ */
+function addEvent(){
+  if(!requireAuth()) return;
+
+  const name = val('e-name');
+  const date = val('e-date');
+
+  if(!name || !date){
+    toast('Nom va sanani kiriting', 'warn');
+    return;
+  }
+
+  db.events.push({
+    id: uid(),
+    name: name,
+    date: date,
+    place: val('e-place'),
+    count: 0,
+    user: me.username
+  });
+
+  ['e-name','e-date','e-place'].forEach(id => { if($(id)) $(id).value = ''; });
+  save();
+  toast('📅 Tadbir yaratildi', 'ok');
+}
+
+function joinEvent(i){
+  db.events[i].count = (db.events[i].count||0) + 1;
+  save();
+  toast('✅ Qatnashasiz!', 'ok');
+}
+
+function renderEvents(){
+  const el = $('events');
+  if(!el) return;
+
+  if(!db.events.length){
+    el.innerHTML = '<div class="empty"><span class="icon">📅</span>Tadbir yo\'q</div>';
+    return;
+  }
+
+  el.innerHTML = db.events.map((e,i) =>
+    '<div class="item row between">' +
+      '<div>' +
+        '<b>📅 ' + esc(e.name) + '</b>' +
+        '<div class="tiny muted">' + esc(e.date) + (e.place ? ' • ' + esc(e.place) : '') + '</div>' +
+        '<div class="tiny muted">' + (e.count||0) + ' kishi</div>' +
+      '</div>' +
+      '<button class="sm primary" onclick="joinEvent(' + i + ')">Qatnashaman</button>' +
+    '</div>'
+  ).join('');
+}
+
+/* ------------------------------------------------------------
+   JOBS
+   ------------------------------------------------------------ */
+function addJob(){
+  if(!requireAuth()) return;
+
+  const title = val('j-title');
+  if(!title){
+    toast('Lavozimni kiriting', 'warn');
+    return;
+  }
+
+  db.jobs.push({
+    id: uid(),
+    title: title,
+    salary: val('j-salary') || 'Kelishilgan',
+    company: val('j-company') || me.username,
+    time: nowTime()
+  });
+
+  ['j-title','j-salary','j-company'].forEach(id => { if($(id)) $(id).value = ''; });
+  save();
+  toast('💼 Vakansiya qo\'shildi', 'ok');
+}
+
+function renderJobs(){
+  const el = $('jobs');
+  if(!el) return;
+
+  if(!db.jobs.length){
+    el.innerHTML = '<div class="empty"><span class="icon">💼</span>Vakansiya yo\'q</div>';
+    return;
+  }
+
+  el.innerHTML = db.jobs.map(j =>
+    '<div class="item row between">' +
+      '<div>' +
+        '<b>💼 ' + esc(j.title) + '</b>' +
+        '<div class="tiny muted">' + esc(j.company) + ' • ' + esc(j.salary) + '</div>' +
+      '</div>' +
+      '<button class="sm">Ariza</button>' +
+    '</div>'
+  ).join('');
+}
+
+/* ------------------------------------------------------------
+   ROOMS
+   ------------------------------------------------------------ */
+function addRoom(){
+  if(!requireAuth()) return;
+
+  const name = val('r-name');
+  if(!name){
+    toast('Xona nomini kiriting', 'warn');
+    return;
+  }
+
+  db.rooms.push({
+    id: uid(),
+    name: name,
+    topic: val('r-topic'),
+    listeners: 0,
+    owner: me.username
+  });
+
+  ['r-name','r-topic'].forEach(id => { if($(id)) $(id).value = ''; });
+  save();
+  toast('🎙 Xona yaratildi', 'ok');
+}
+
+function joinRoom(i){
+  db.rooms[i].listeners = (db.rooms[i].listeners||0) + 1;
+  save();
+  toast('🎙 Xonaga kirdingiz', 'ok');
+}
+
+function renderRooms(){
+  const el = $('rooms');
+  if(!el) return;
+
+  if(!db.rooms.length){
+    el.innerHTML = '<div class="empty"><span class="icon">🎙</span>Xona yo\'q</div>';
+    return;
+  }
+
+  el.innerHTML = db.rooms.map((r,i) =>
+    '<div class="item row between">' +
+      '<div>' +
+        '<b>🎙 ' + esc(r.name) + '</b>' +
+        (r.topic ? '<div class="tiny muted">' + esc(r.topic) + '</div>' : '') +
+        '<div class="tiny muted">' + (r.listeners||0) + ' tinglovchi</div>' +
+      '</div>' +
+      '<button class="sm primary" onclick="joinRoom(' + i + ')">Kirish</button>' +
+    '</div>'
+  ).join('');
+}
+
+/* ------------------------------------------------------------
+   PROFILE
+   ------------------------------------------------------------ */
+function saveBio(){
+  if(!requireAuth()) return;
+
+  me.bio = val('bio-input');
+  const u = db.users.find(x => x.username === me.username);
+  if(u) u.bio = me.bio;
+
+  save();
+  toast('💾 Bio saqlandi', 'ok');
+}
+
+function renderProfile(){
+  const el = $('my-profile');
+  if(!el || !me) return;
+
+  el.innerHTML =
+    '<div class="row" style="gap:14px;align-items:center">' +
+      '<div class="avatar lg">' + esc(me.username[0].toUpperCase()) + '</div>' +
+      '<div>' +
+        '<b style="font-size:18px">@' + esc(me.username) + '</b>' +
+        '<div class="tiny"><span class="badge">' + esc(me.role) + '</span></div>' +
+        '<div class="tiny muted mt">Bio: ' + esc(me.bio || '—') + '</div>' +
+      '</div>' +
+    '</div>';
+
+  if($('bio-input')) $('bio-input').value = me.bio || '';
+
+  const stats = $('profile-stats');
+  if(stats){
+    const myPosts = db.posts.filter(p => p.user === me.username).length;
+    const myVideos = db.videos.filter(v => v.user === me.username).length;
+    stats.innerHTML =
+      '<div class="item">📝 Postlar: <b>' + myPosts + '</b></div>' +
+      '<div class="item">🎬 Videolar: <b>' + myVideos + '</b></div>' +
+      '<div class="item">🎯 Ball: <b>' + (me.points||0) + '</b></div>';
+  }
+
+  const myPostsEl = $('my-posts');
+  if(myPostsEl){
+    const list = db.posts.filter(p => p.user === me.username);
+    myPostsEl.innerHTML = list.length
+      ? list.map(p => '<div class="item">' + esc(p.text) + '</div>').join('')
+      : '<div class="empty"><span class="icon">📝</span>Hali postingiz yo\'q</div>';
+  }
+}
+
+/* ------------------------------------------------------------
+   CEO
+   ------------------------------------------------------------ */
+function renderCeo(){
+  if(!me || me.role !== 'ceo'){
+    const view = $('view-ceo');
+    if(view){
+      view.innerHTML =
+        '<h3>👑 CEO Panel</h3>' +
+        '<div class="empty"><span class="icon">🔒</span>Faqat CEO uchun. Ruxsat yo\'q.</div>';
+    }
+    return;
+  }
+
+  const stats = $('ceo-stats');
+  if(stats){
+    stats.innerHTML =
+      '<div class="item">👥 Userlar: <b>' + db.users.length + '</b></div>' +
+      '<div class="item">📩 So\'rovlar: <b>' + db.subs.length + '</b></div>' +
+      '<div class="item">📝 Postlar: <b>' + db.posts.length + '</b></div>';
+  }
+
+  const users = $('ceo-users');
+  if(users){
+    users.innerHTML =
+      '<table class="table"><thead><tr><th>User</th><th>Rol</th><th>Ball</th></tr></thead><tbody>' +
+      db.users.map(u =>
+        '<tr><td>@' + esc(u.username) + '</td><td>' + esc(u.role) + '</td><td>' + (u.points||0) + '</td></tr>'
+      ).join('') +
+      '</tbody></table>';
+  }
+
+  const subs = $('ceo-subs');
+  if(subs){
+    subs.innerHTML = db.subs.length
+      ? db.subs.map((s,i) =>
+          '<div class="item row between">' +
+            '<div>' +
+              '<b>' + esc(s.name) + '</b> — ' + esc(s.plan) +
+              '<div class="tiny muted">' + esc(s.card || '') + ' • ' + esc(s.status) + '</div>' +
+            '</div>' +
+            '<div class="row">' +
+              '<button class="sm green" onclick="approveSub(' + i + ')">✅</button>' +
+              '<button class="sm red" onclick="rejectSub(' + i + ')">❌</button>' +
+            '</div>' +
+          '</div>'
+        ).join('')
+      : '<div class="empty">So\'rov yo\'q</div>';
+  }
+
+  const log = $('ceo-log');
+  if(log){
+    log.innerHTML = (db.log || []).slice(-25).reverse().map(l =>
+      '<div class="tiny muted" style="padding:3px 0">• ' + esc(l) + '</div>'
+    ).join('') || '<div class="empty">Jurnal bo\'sh</div>';
+  }
+}
+
+function approveSub(i){
+  db.subs[i].status = 'Approved';
+  db.log.push('Tasdiqlandi: ' + db.subs[i].name);
+  save();
+  toast('✅ Tasdiqlandi', 'ok');
+}
+
+function rejectSub(i){
+  db.subs[i].status = 'Rejected';
+  db.log.push('Rad etildi: ' + db.subs[i].name);
+  save();
+  toast('❌ Rad etildi', 'warn');
+}
+
+/* ------------------------------------------------------------
+   ADMIN
+   ------------------------------------------------------------ */
+function addSub(){
+  if(!requireAuth()) return;
+
+  const name = val('s-name');
+  if(!name){
+    toast('Mijoz ismini kiriting', 'warn');
+    return;
+  }
+
+  const card = val('s-card').replace(/\D/g,'').slice(-4) || '0000';
+
+  db.subs.push({
+    name: name,
+    phone: val('s-phone'),
+    plan: val('s-plan'),
+    pay: val('s-pay'),
+    card: '**** ' + card,
+    status: 'Pending',
+    time: nowTime()
+  });
+
+  ['s-name','s-phone','s-card'].forEach(id => { if($(id)) $(id).value = ''; });
+
+  db.log.push('Obuna so\'rovi: ' + name);
+  save();
+  toast('📩 So\'rov yuborildi', 'ok');
+}
+
+function renderAdmin(){
+  const el = $('subs');
+  if(!el) return;
+
+  if(!db.subs.length){
+    el.innerHTML = '<div class="empty"><span class="icon">📋</span>So\'rov yo\'q</div>';
+    return;
+  }
+
+  el.innerHTML =
+    '<table class="table"><thead><tr><th>Ism</th><th>Reja</th><th>Karta</th><th>Holat</th></tr></thead><tbody>' +
+    db.subs.map(s =>
+      '<tr>' +
+        '<td>' + esc(s.name) + '</td>' +
+        '<td>' + esc(s.plan) + '</td>' +
+        '<td>' + esc(s.card || '') + '</td>' +
+        '<td>' + esc(s.status) + '</td>' +
+      '</tr>'
+    ).join('') +
+    '</tbody></table>';
+}
+
+/* ------------------------------------------------------------
+   SETTINGS
+   ------------------------------------------------------------ */
+function resetData(){
+  if(!confirm('Barcha ma\'lumotlar o\'chiriladi. Davom etasizmi?')) return;
+  localStorage.removeItem(DB_KEY);
+  localStorage.removeItem(ME_KEY);
+  location.reload();
+}
+
+function exportData(){
+  const blob = new Blob([JSON.stringify(db, null, 2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'voice-data-' + Date.now() + '.json';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+  toast('📤 Yuklab olindi', 'ok');
+}
+
+/* ------------------------------------------------------------
+   MASTER RENDER
+   ------------------------------------------------------------ */
 function render(){
-  document.getElementById('auth').classList.toggle('hidden',!!me);
-  document.getElementById('app').classList.toggle('hidden',!me);
-  if(!me) return;
-  document.getElementById('my-avatar').textContent=(me.username||'V')[0].toUpperCase();
-  document.getElementById('posts').innerHTML=db.posts.map((p,i)=>'<div class="post"><div style="display:flex;gap:10px;align-items:center"><div class="avatar">'+p.user[0].toUpperCase()+'</div><b>@'+p.user+'</b></div><p>'+p.text+'</p>'+(p.img?'<img src="'+p.img+'">':'')+'<p style="color:#a78bfa">'+(p.tags||'')+'</p><button onclick="db.posts['+i+'].likes++;save()">❤️ '+p.likes+'</button><button onclick="db.posts.splice('+i+',1);save()">🗑 O\'chirish</button></div>').join('')||"Hali post yo'q. Birinchi bo'lib yozing!";
-  document.getElementById('videos').innerHTML=db.videos.map((x,i)=>'<div class="item"><b>'+x.title+'</b><br><a href="'+x.url+'" target="_blank">'+x.url+'</a><br><button onclick="db.videos['+i+'].likes++;save()">❤️ '+x.likes+'</button><button onclick="db.videos['+i+'].views++;save()">👁 '+x.views+' Korish</button></div>').join('')||'Video yoq';
-  document.getElementById('products').innerHTML=db.products.map(p=>'<div class="item">'+p.name+' - $'+p.price+' <button onclick="db.cart++;save()">Savatga</button></div>').join('');
-  document.getElementById('cart').textContent=db.cart;
-  document.getElementById('points').textContent=me.points||0;
-  document.getElementById('streak').textContent=me.streak||0;
-  document.getElementById('balance').textContent=me.balance||0;
-  document.getElementById('leaderboard').innerHTML=db.leaderboard.slice(0,10).map((l,i)=>(i+1)+'. @'+l.user+' - '+l.ms+' ms').join('<br>');
-  document.getElementById('chat').innerHTML=db.chat.map(c=>'<p><b>'+(c.me?'Siz':'Voice AI')+':</b> '+c.text+'</p>').join('');
-  document.getElementById('stories').innerHTML=db.stories.map(s=>'<div class="item"><b>@'+s.user+'</b>: '+s.text+'</div>').join('');
-  document.getElementById('polls').innerHTML=db.polls.map((p,i)=>'<div class="item"><b>'+p.q+'</b><br><button onclick="db.polls['+i+'].va++;save()">'+p.a+' ('+p.va+')</button><button onclick="db.polls['+i+'].vb++;save()">'+p.b+' ('+p.vb+')</button></div>').join('');
-  document.getElementById('live-chat').innerHTML=db.live.map(l=>'<p><b>@'+l.user+':</b> '+l.text+'</p>').join('');
-  document.getElementById('groups').innerHTML=db.groups.map(g=>'<div class="item">'+g.name+' - '+g.members+' azo</div>').join('');
-  document.getElementById('music-list').innerHTML=['Voice Hit 1','Voice Hit 2','Voice Hit 3'].map(m=>'<div class="item">🎵 '+m+' <button>▶ Play</button></div>').join('');
-  document.getElementById('events').innerHTML=db.events.map((e,i)=>'<div class="item">'+e.name+' - '+e.date+' - '+e.count+' kishi <button onclick="db.events['+i+'].count++;save()">Qatnashaman</button></div>').join('');
-  document.getElementById('jobs').innerHTML=db.jobs.map(j=>'<div class="item">'+j.title+' - '+j.salary+' <button>Ariza yuborish</button></div>').join('');
-  document.getElementById('rooms').innerHTML=db.rooms.map(r=>'<div class="item">🎙 '+r.name+' - '+r.listeners+' tinglovchi <button>Kirish</button></div>').join('');
-  document.getElementById('my-profile').innerHTML='<div style="display:flex;gap:12px;align-items:center"><div class="avatar" style="width:56px;height:56px;font-size:22px">'+me.username[0].toUpperCase()+'</div><div><b>@'+me.username+'</b> - '+me.role+'<br>Bio: '+(me.bio||'')+'<br>Ball: '+(me.points||0)+'</div></div>';
-  document.getElementById('my-posts').innerHTML=db.posts.filter(p=>p.user===me.username).map(p=>'<div class="item">'+p.text+'</div>').join('')||'Hali postingiz yoq';
-  document.getElementById('subs').innerHTML=db.subs.map(s=>s.name+' | '+s.plan+' | '+(s.card||'')+' | '+s.status).join('<br>');
-  document.getElementById('ceo-users').innerHTML=db.users.map(u=>'@'+u.username+' - '+u.role+' - '+(u.points||0)+' ball').join('<br>');
-  document.getElementById('ceo-subs').innerHTML=db.subs.map((s,i)=>s.name+' - '+s.plan+' - '+s.status+' <button onclick="db.subs['+i+'].status=\'Approved\';save()">Tasdiqlash</button><button onclick="db.subs['+i+'].status=\'Rejected\';save()">Rad etish</button>').join('<br>');
-  document.getElementById('ceo-log').innerHTML=(db.log||[]).join('<br>');
-  document.getElementById('ads-list').innerHTML=db.ads.map(a=>'<div class="item"><span class="ad-badge">REKLAMA</span> '+a.title+' - $'+a.budget+' - '+(a.region||'Global')+'</div>').join('');
-  document.getElementById('challenge-text').textContent="Bugungi topshiriq: 1 ta post yozing, 1 ta video qo'shing, 1 marta o'yin o'ynang.";
+  const auth = $('auth');
+  const app = $('app');
+
+  if(auth) auth.classList.toggle('hidden', !!me);
+  if(app) app.classList.toggle('hidden', !me);
+
+  renderNotifications();
+
+  if(!me){
+    if($('notif-dot')) $('notif-dot').classList.add('hidden');
+    return;
+  }
+
+  if($('my-avatar')) $('my-avatar').textContent = (me.username || 'V')[0].toUpperCase();
+  if($('notif-dot')){
+    $('notif-dot').classList.toggle('hidden', db.notifications.length === 0);
+  }
+
+  renderFeed();
+  renderVideos();
+  renderLeaderboard();
+  renderChat();
+  renderChallenge();
+  renderCreator();
+  renderAds();
+  renderMarket();
+  renderStories();
+  renderPolls();
+  renderLive();
+  renderGroups();
+  renderMessages();
+  renderMusic();
+  renderEvents();
+  renderJobs();
+  renderRooms();
+  renderProfile();
+  renderCeo();
+  renderAdmin();
+
   calcROI();
 }
-render();
+
+/* ------------------------------------------------------------
+   BOOT
+   ------------------------------------------------------------ */
+(function init(){
+  applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
+
+  if($('lang')) $('lang').value = lang;
+  if($('settings-lang')) $('settings-lang').value = lang;
+
+  if(me){
+    const fresh = db.users.find(u => u.username === me.username);
+    if(fresh) me = fresh;
+    else me = null;
+  }
+
+  render();
+
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') closeModal();
+  });
+
+  document.addEventListener('click', function(e){
+    const panel = $('notif-panel');
+    if(!panel || panel.classList.contains('hidden')) return;
+    if(e.target.closest('#notif-panel')) return;
+    if(e.target.closest('button[onclick*="toggleNotifications"]')) return;
+    panel.classList.add('hidden');
+  });
+
+  console.log('%cVOICE v2 — Your Voice, The World 🌍', 'color:#7c3aed;font-size:16px;font-weight:bold');
+})();
 </script>
 </body>
 </html>
-<!-- VOICE-BLOCK-1 -->
-<div class="post" style="display:none">
-  <b>VOICE komponent 1</b>
-  <p>Feed / Video / Game / AI / CEO / Admin — real, localStorage da saqlanadi, demo yo'q.</p>
-  <button>❤️ Like</button>
-</div>
-<!-- VOICE-BLOCK-1 END -->
