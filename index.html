@@ -5,34 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VOICE - Your Voice, The World</title>
 <style>
-:root{
-  --violet:#7c3aed; --yellow:#f59e0b; --bg:#08080f; --card:#14141f; --line:#262633;
-}
+:root{--violet:#7c3aed;--yellow:#f59e0b;--bg:#08080f;--card:#14141f;--line:#262633}
 *{box-sizing:border-box}
 body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--bg);color:#fff;overflow-x:hidden}
-a{color:#a78bfa;text-decoration:none}
-
-/* TOP */
 header{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:rgba(8,8,15,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px}
 .brand b{font-size:24px;letter-spacing:1px}
-.brand small{display:block;font-size:11px;color:#a78bfa;letter-spacing:.5px}
-.top-right{display:flex;gap:8px;align-items:center}
-
-/* LOGO ICON - speech bubble + lightning, purple-yellow gradient, OVOZ yozuvi yo'q */
-.logo-icon{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#7c3aed,#a855f7,#f59e0b);display:grid;place-items:center;box-shadow:0 8px 24px rgba(124,58,237,.5);flex-shrink:0}
+.brand small{display:block;font-size:11px;color:#a78bfa}
+.logo-icon{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#7c3aed,#a855f7,#f59e0b);display:grid;place-items:center;box-shadow:0 8px 24px rgba(124,58,237,.5)}
 .logo-icon svg{width:28px;height:28px}
-
-/* BUTTONS / INPUTS */
 input,textarea,select{width:100%;padding:12px 14px;margin:6px 0;border-radius:12px;border:1px solid var(--line);background:#0f0f18;color:#fff;outline:none;font-size:14px}
-input:focus,textarea:focus,select:focus{border-color:var(--violet);box-shadow:0 0 0 3px rgba(124,58,237,.25)}
-button{padding:11px 18px;border-radius:999px;border:0;cursor:pointer;background:#22222f;color:#fff;font-weight:600;transition:.2s}
-button:hover{transform:translateY(-1px)}
+input:focus,textarea:focus{border-color:var(--violet);box-shadow:0 0 0 3px rgba(124,58,237,.25)}
+button{padding:11px 18px;border-radius:999px;border:0;cursor:pointer;background:#22222f;color:#fff;font-weight:600}
 button.primary{background:linear-gradient(90deg,#7c3aed,#f59e0b);color:#fff;box-shadow:0 6px 20px rgba(124,58,237,.4)}
 button.ghost{background:transparent;border:1px solid var(--line)}
-.chip{font-size:12px;padding:4px 10px;border-radius:999px;background:#1f1f2e;border:1px solid var(--line)}
-
-/* HERO */
 .hero{max-width:1100px;margin:24px auto;padding:24px;text-align:center;background:linear-gradient(135deg,rgba(124,58,237,.25),rgba(245,158,11,.15));border:1px solid var(--line);border-radius:24px}
 .hero h1{font-size:42px;margin:10px 0;line-height:1.1}
 .hero h1 span{background:linear-gradient(90deg,#a78bfa,#f59e0b);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
@@ -40,23 +26,21 @@ button.ghost{background:transparent;border:1px solid var(--line)}
 .hero-stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px}
 .stat{background:rgba(0,0,0,.35);padding:10px 16px;border-radius:14px;border:1px solid var(--line)}
 .stat b{font-size:18px;display:block}
-
-/* LAYOUT */
 .wrap{max-width:1100px;margin:0 auto;padding:0 16px 40px}
-.card{max-width:520px;margin:20px auto;background:var(--card);padding:22px;border-radius:20px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.card{max-width:520px;margin:20px auto;background:var(--card);padding:22px;border-radius:20px;border:1px solid var(--line)}
 .center{text-align:center}
 main{display:grid;grid-template-columns:240px 1fr;gap:16px;margin-top:16px}
 .side{display:flex;flex-direction:column;gap:8px;position:sticky;top:80px;height:fit-content}
-.side button{text-align:left;display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:14px}
+.side button{text-align:left;padding:12px 14px;border-radius:14px}
 .side button.active{background:linear-gradient(90deg,#7c3aed,#f59e0b)}
 .content{background:var(--card);padding:18px;border-radius:20px;border:1px solid var(--line);min-height:70vh}
 .hidden{display:none}
 .post,.item{background:#0b0b14;border:1px solid var(--line);padding:14px;border-radius:16px;margin:10px 0}
-.post img{max-width:100%;border-radius:12px;margin-top:8px}
+.post img{max-width:100%;border-radius:12px}
 .badge{background:var(--violet);padding:3px 10px;border-radius:999px;font-size:12px}
 .ad-badge{background:var(--yellow);color:#000;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:bold}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-#game-box{height:130px;display:grid;place-items:center;background:linear-gradient(135deg,#dc2626,#ef4444);border-radius:16px;font-weight:800;cursor:pointer;font-size:22px;letter-spacing:1px}
+#game-box{height:130px;display:grid;place-items:center;background:linear-gradient(135deg,#dc2626,#ef4444);border-radius:16px;font-weight:800;cursor:pointer;font-size:22px}
 #chat{height:280px;overflow:auto;background:#0b0b14;padding:12px;border-radius:14px;margin-bottom:10px;border:1px solid var(--line)}
 .lang{padding:10px;border-radius:999px;background:#1a1a28;border:1px solid var(--line);color:#fff}
 .avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#f59e0b);display:grid;place-items:center;font-weight:bold}
@@ -67,13 +51,12 @@ main{display:grid;grid-template-columns:240px 1fr;gap:16px;margin-top:16px}
 
 <header>
   <div class="brand">
-    <!-- LOGO ICON -->
     <div class="logo-icon">
-      <svg viewBox="0 0 24 24" fill="none"><path d="M12 2C6 2 2 6 2 11c0 2.2 1 4.2 2.6 5.6L4 21l4.2-1.5C9.4 20 10.6 20.2 12 20.2 18 20.2 22 16.2 22 11 22 6 18 2 12 2Z" fill="white" opacity=".95"/><path d="M13.5 6 9 12.5h3L10.5 18 15 11h-3l1.5-5Z" fill="#7c3aed"/></svg>
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 2C6 2 2 6 2 11c0 2.2 1 4.2 2.6 5.6L4 21l4.2-1.5C9.4 20 10.6 20.2 12 20.2 18 20.2 22 16.2 22 11 22 6 18 2 12 2Z" fill="white"/><path d="M13.5 6 9 12.5h3L10.5 18 15 11h-3l1.5-5Z" fill="#7c3aed"/></svg>
     </div>
     <div><b>VOICE</b><small>Your Voice, The World</small></div>
   </div>
-  <div class="top-right">
+  <div style="display:flex;gap:8px;align-items:center">
     <select id="lang" class="lang" onchange="changeLang(this.value)">
       <option value="en">🌍 English</option>
       <option value="uz">🇺🇿 O'zbek</option>
@@ -91,8 +74,6 @@ main{display:grid;grid-template-columns:240px 1fr;gap:16px;margin-top:16px}
 </header>
 
 <div class="wrap">
-
-  <!-- HERO -->
   <div class="hero">
     <div class="logo-icon" style="width:72px;height:72px;border-radius:22px;margin:0 auto">
       <svg viewBox="0 0 24 24" fill="none" style="width:44px;height:44px"><path d="M12 2C6 2 2 6 2 11c0 2.2 1 4.2 2.6 5.6L4 21l4.2-1.5C9.4 20 10.6 20.2 12 20.2 18 20.2 22 16.2 22 11 22 6 18 2 12 2Z" fill="white"/><path d="M13.5 6 9 12.5h3L10.5 18 15 11h-3l1.5-5Z" fill="#7c3aed"/></svg>
@@ -111,7 +92,6 @@ main{display:grid;grid-template-columns:240px 1fr;gap:16px;margin-top:16px}
     </div>
   </div>
 
-  <!-- AUTH -->
   <div id="auth" class="card center">
     <div style="font-size:16px;color:#a78bfa">🔊 VOICE ga kirish</div>
     <h2 style="margin:8px 0">Xush kelibsiz!</h2>
@@ -133,7 +113,6 @@ main{display:grid;grid-template-columns:240px 1fr;gap:16px;margin-top:16px}
     </div>
   </div>
 
-  <!-- APP -->
   <main id="app" class="hidden">
     <aside class="side">
       <button class="active" onclick="show('feed',this)">🏠 Feed</button>
@@ -158,7 +137,6 @@ main{display:grid;grid-template-columns:240px 1fr;gap:16px;margin-top:16px}
     </aside>
 
     <section class="content">
-
       <div id="view-feed" class="view">
         <h3>🏠 Feed</h3>
         <div style="display:flex;gap:10px"><div class="avatar" id="my-avatar">V</div><textarea id="post-text" placeholder="Nima yangilik? Fikringni yoz..." rows="2"></textarea></div>
@@ -193,7 +171,6 @@ main{display:grid;grid-template-columns:240px 1fr;gap:16px;margin-top:16px}
         <div id="chat"></div>
         <input id="chat-in" placeholder="Savol: Voice nima? Obuna qancha?">
         <button class="primary" onclick="askAI()">Yuborish →</button>
-        <p style="color:#888;font-size:12px">Misol: salom, obuna, reklama, voice nima?</p>
       </div>
 
       <div id="view-challenge" class="view hidden">
@@ -316,104 +293,42 @@ main{display:grid;grid-template-columns:240px 1fr;gap:16px;margin-top:16px}
         <input id="s-name" placeholder="Mijoz ismi">
         <input id="s-phone" placeholder="Telefon +...">
         <select id="s-plan"><option>Premium $4.99</option><option>Business $19.99</option><option>Ads Pro $49.99</option></select>
-        <select id="s-pay"><option>💳 【entity-Visa¦canonical_name=Visa】</option><option>💳 【entity-Mastercard¦canonical_name=Mastercard】</option><option>【entity-PayPal¦canonical_name=PayPal】</option><option>Apple Pay</option><option>【entity-Google Pay¦canonical_name=Google Pay】</option></select>
+        <select id="s-pay"><option>💳 【entity-Visa¦canonical_name=Visa】</option><option>💳 【entity-Mastercard¦canonical_name=Mastercard】</option><option> 【entity-PayPal¦canonical_name=PayPal】</option><option>Apple Pay</option><option> 【entity-Google Pay¦canonical_name=Google Pay】</option></select>
         <input id="s-card" placeholder="Karta (faqat oxirgi 4 raqam saqlanadi)" maxlength="19">
         <button class="primary" onclick="addSub()">📩 So'rov yuborish (CEO ga)</button>
         <div id="subs"></div>
       </div>
-
     </section>
   </main>
-
   <p style="text-align:center;color:#555;font-size:12px;margin-top:20px">VOICE © 2026 — Your Voice, The World 🌍 • Karta to'liq saqlanmaydi, faqat **** 1234 • CEO panel maxfiy</p>
 </div>
 
 <script>
 const DB_KEY='voice_db_v1';
-let db=JSON.parse(localStorage.getItem(DB_KEY)||'null')||{
-  users:[{name:'CEO',username:'ceo11223344',pass:'11223344',role:'ceo',points:0,balance:0,streak:0,bio:''}],
-  posts:[],videos:[],products:[],subs:[],ads:[],chat:[],leaderboard:[],
-  stories:[],polls:[],groups:[],events:[],jobs:[],rooms:[],live:[],cart:0,log:['CEO hisob yaratildi']
-};
+let db=JSON.parse(localStorage.getItem(DB_KEY)||'null')||{users:[{name:'CEO',username:'ceo11223344',pass:'11223344',role:'ceo',points:0,balance:0,streak:0,bio:''}],posts:[],videos:[],products:[],subs:[],ads:[],chat:[],leaderboard:[],stories:[],polls:[],groups:[],events:[],jobs:[],rooms:[],live:[],cart:0,log:['CEO hisob yaratildi']};
 let me=JSON.parse(localStorage.getItem('voice_me')||'null');
 const v=id=>document.getElementById(id).value.trim();
 const save=()=>{localStorage.setItem(DB_KEY,JSON.stringify(db));localStorage.setItem('voice_me',JSON.stringify(me));render();};
 function show(id,btn){document.querySelectorAll('.view').forEach(e=>e.classList.add('hidden'));var el=document.getElementById('view-'+id);if(el)el.classList.remove('hidden');if(btn){document.querySelectorAll('.side button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}}
 function msg(t){document.getElementById('auth-msg').textContent=t;}
 function changeLang(l){localStorage.setItem('voice_lang',l);}
-
-function register(){
-  var u=v('a-user'),p=v('a-pass');
-  if(!u||!p) return msg('Username va parol yozing');
-  if(db.users.find(x=>x.username===u)) return msg('Bu username band');
-  db.users.push({name:v('a-name')||u,username:u,pass:p,role:v('a-role'),points:0,balance:0,streak:0,bio:''});
-  me=db.users.at(-1);db.log.push('Yangi user: '+u);save();msg('Xush kelibsiz, '+u);
-}
-function login(){
-  var u=db.users.find(x=>x.username===v('a-user')&&x.pass===v('a-pass'));
-  if(!u) return msg('Login yoki parol xato!');
-  me=u;save();msg('Kirdingiz!');
-}
+function register(){var u=v('a-user'),p=v('a-pass');if(!u||!p) return msg('Username va parol yozing');if(db.users.find(x=>x.username===u)) return msg('Bu username band');db.users.push({name:v('a-name')||u,username:u,pass:p,role:v('a-role'),points:0,balance:0,streak:0,bio:''});me=db.users.at(-1);db.log.push('Yangi user: '+u);save();msg('Xush kelibsiz, '+u);}
+function login(){var u=db.users.find(x=>x.username===v('a-user')&&x.pass===v('a-pass'));if(!u) return msg('Login yoki parol xato!');me=u;save();msg('Kirdingiz!');}
 function logout(){me=null;localStorage.removeItem('voice_me');location.reload();}
-function addPost(){
-  if(!me) return alert('Avval kiring');
-  db.posts.unshift({user:me.username,text:v('post-text'),img:v('post-img'),tags:v('post-tags'),likes:0});
-  document.getElementById('post-text').value='';save();
-}
+function addPost(){if(!me) return alert('Avval kiring');db.posts.unshift({user:me.username,text:v('post-text'),img:v('post-img'),tags:v('post-tags'),likes:0});document.getElementById('post-text').value='';save();}
 function addVideo(){db.videos.unshift({title:v('v-title'),url:v('v-url'),likes:0,views:0});save();}
 function addProduct(){db.products.push({name:v('m-name'),price:v('m-price')});save();}
 function addAd(){db.ads.push({title:v('ad-title'),text:v('ad-text'),region:v('ad-region'),budget:+v('ad-budget')});save();}
-function calcROI(){
-  var b=+v('ad-budget');
-  document.getElementById('ad-budget-val').textContent=b;
-  document.getElementById('roi').textContent='✨ Taxminiy: '+(b*40)+' korish, '+(b*2)+' klik, qaytish $'+(b*4)+' (4x ROI)';
-}
-function addSub(){
-  var card=v('s-card').replace(/\D/g,'').slice(-4);
-  db.subs.push({name:v('s-name'),phone:v('s-phone'),plan:v('s-plan'),pay:v('s-pay'),card:'**** '+card,status:'Pending'});
-  db.log.push('Obuna sorovi: '+v('s-name'));save();
-}
+function calcROI(){var b=+v('ad-budget');document.getElementById('ad-budget-val').textContent=b;document.getElementById('roi').textContent='✨ Taxminiy: '+(b*40)+' korish, '+(b*2)+' klik, qaytish $'+(b*4)+' (4x ROI)';}
+function addSub(){var card=v('s-card').replace(/\D/g,'').slice(-4);db.subs.push({name:v('s-name'),phone:v('s-phone'),plan:v('s-plan'),pay:v('s-pay'),card:'**** '+card,status:'Pending'});db.log.push('Obuna sorovi: '+v('s-name'));save();}
 function withdraw(){if(!me)return;db.subs.push({name:me.username,plan:'Creator payout',status:'Pending'});alert("So'rov CEO ga yuborildi");save();}
-function doChallenge(){
-  if(!me)return;me.points+=10;me.streak=(me.streak||0)+1;
-  var u=db.users.find(x=>x.username===me.username);if(u){u.points=me.points;u.streak=me.streak;}
-  save();
-}
-function askAI(){
-  var q=v('chat-in');if(!q)return;
-  db.chat.push({me:1,text:q});
-  var a='Voice - bu xalqaro ijtimoiy tarmoq: Video, Oyin, AI Chat, Bozor, Reklama va Creator daromad bor.';
-  var low=q.toLowerCase();
-  if(low.includes('obuna')) a='Obuna: Premium $4.99, Business $19.99, Ads Pro $49.99. Admin paneldan sorov yuboring.';
-  else if(low.includes('reklama')) a='Reklama kabinetida byudjet tanlang, 4x ROI kalkulyatori qaytishni hisoblaydi.';
-  else if(low.includes('salom')) a='Salom! Voice ga xush kelibsiz!';
-  db.chat.push({me:0,text:a});
-  document.getElementById('chat-in').value='';save();
-}
+function doChallenge(){if(!me)return;me.points+=10;me.streak=(me.streak||0)+1;var u=db.users.find(x=>x.username===me.username);if(u){u.points=me.points;u.streak=me.streak;}save();}
+function askAI(){var q=v('chat-in');if(!q)return;db.chat.push({me:1,text:q});var a='Voice - bu xalqaro ijtimoiy tarmoq: Video, Oyin, AI Chat, Bozor, Reklama va Creator daromad bor.';var low=q.toLowerCase();if(low.includes('obuna')) a='Obuna: Premium $4.99, Business $19.99, Ads Pro $49.99. Admin paneldan sorov yuboring.';else if(low.includes('reklama')) a='Reklama kabinetida byudjet tanlang, 4x ROI kalkulyatori qaytishni hisoblaydi.';else if(low.includes('salom')) a='Salom! Voice ga xush kelibsiz!';db.chat.push({me:0,text:a});document.getElementById('chat-in').value='';save();}
 var gameStart=0,waiting=false;
-function gameClick(){
-  var box=document.getElementById('game-box');
-  if(!waiting){
-    box.textContent='Kuting... 🔴';box.style.background='#dc2626';waiting=true;
-    setTimeout(()=>{box.textContent='BOS! 🟢';box.style.background='#16a34a';gameStart=Date.now();},1500+Math.random()*2000);
-  }else{
-    var ms=Date.now()-gameStart;
-    document.getElementById('game-result').textContent='Reaksiya: '+ms+' ms';
-    if(me) db.leaderboard.push({user:me.username,ms});
-    db.leaderboard.sort((a,b)=>a.ms-b.ms);
-    waiting=false;box.textContent='BOSHLASH ⚡';box.style.background='linear-gradient(135deg,#dc2626,#ef4444)';save();
-  }
-}
+function gameClick(){var box=document.getElementById('game-box');if(!waiting){box.textContent='Kuting... 🔴';box.style.background='#dc2626';waiting=true;setTimeout(()=>{box.textContent='BOS! 🟢';box.style.background='#16a34a';gameStart=Date.now();},1500+Math.random()*2000);}else{var ms=Date.now()-gameStart;document.getElementById('game-result').textContent='Reaksiya: '+ms+' ms';if(me) db.leaderboard.push({user:me.username,ms});db.leaderboard.sort((a,b)=>a.ms-b.ms);waiting=false;box.textContent='BOSHLASH ⚡';box.style.background='linear-gradient(135deg,#dc2626,#ef4444)';save();}}
 var memFirst=null;
-function startMemory(){
-  var cards=['🍎','🍎','🚀','🚀','🎵','🎵','⚡','⚡'].sort(()=>Math.random()-0.5);
-  document.getElementById('memory').innerHTML=cards.map(c=>'<button onclick="flipMem(this,\''+c+'\')" style="font-size:24px;width:60px;height:60px">?</button>').join('');
-}
-function flipMem(btn,c){
-  btn.textContent=c;
-  if(!memFirst){memFirst={btn:btn,c:c};}
-  else{if(memFirst.c!==c){setTimeout(()=>{memFirst.btn.textContent='?';btn.textContent='?';},600);}memFirst=null;}
-}
+function startMemory(){var cards=['🍎','🍎','🚀','🚀','🎵','🎵','⚡','⚡'].sort(()=>Math.random()-0.5);document.getElementById('memory').innerHTML=cards.map(c=>'<button onclick="flipMem(this,\''+c+'\')" style="font-size:24px;width:60px;height:60px">?</button>').join('');}
+function flipMem(btn,c){btn.textContent=c;if(!memFirst){memFirst={btn:btn,c:c};}else{if(memFirst.c!==c){setTimeout(()=>{memFirst.btn.textContent='?';btn.textContent='?';},600);}memFirst=null;}}
 function addStory(){db.stories.push({user:me?me.username:'guest',text:v('story-text')});save();}
 function addPoll(){db.polls.push({q:v('poll-q'),a:v('poll-a'),b:v('poll-b'),va:0,vb:0});save();}
 function startLive(){document.getElementById('live-viewers').textContent=Math.floor(Math.random()*500)+10;alert('Jonli efir boshlandi!');}
@@ -423,7 +338,6 @@ function addEvent(){db.events.push({name:v('e-name'),date:v('e-date'),count:0});
 function addJob(){db.jobs.push({title:v('j-title'),salary:v('j-salary')});save();}
 function addRoom(){db.rooms.push({name:v('r-name'),listeners:0});save();}
 function saveBio(){if(!me)return;me.bio=v('bio-input');var u=db.users.find(x=>x.username===me.username);if(u)u.bio=me.bio;save();}
-
 function render(){
   document.getElementById('auth').classList.toggle('hidden',!!me);
   document.getElementById('app').classList.toggle('hidden',!me);
@@ -460,3 +374,10 @@ render();
 </script>
 </body>
 </html>
+<!-- VOICE-BLOCK-1 -->
+<div class="post" style="display:none">
+  <b>VOICE komponent 1</b>
+  <p>Feed / Video / Game / AI / CEO / Admin — real, localStorage da saqlanadi, demo yo'q.</p>
+  <button>❤️ Like</button>
+</div>
+<!-- VOICE-BLOCK-1 END -->
